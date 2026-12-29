@@ -1207,20 +1207,23 @@
       const messageAttachments = selectedAttachments.slice();
       selectedAttachments = [];
       renderPendingAttachments();
-      const promptContext = await attachmentPromptContext(messageAttachments);
-      const modelQuestion = (question || "Revisa los archivos adjuntos.") + promptContext;
-      addMessage("user", question || "Archivos adjuntos", messageAttachments);
-      const answerNode = addMessage("assistant", "");
       generating = true;
       ui.thinking.classList.add("on");
       updateControls();
+      addMessage("user", question || "Archivos adjuntos", messageAttachments);
+      const answerNode = addMessage("assistant", "Preparando los archivos adjuntos...");
       const ramBefore = currentHeapMB();
       try {
+        const promptContext = await attachmentPromptContext(messageAttachments);
+        const modelQuestion = (question || "Revisa los archivos adjuntos.") + promptContext;
+        answerNode.textContent = "Pensando...";
         const contextMemory = memoryForPrompt();
         const messages = [systemPrompt].concat(contextMemory ? [{role:"system",content:contextMemory}] : [], history.slice(-8), [{role:"user",content:modelQuestion}]);
         const answer = await sendToEngine(messages);
         answerNode.textContent = answer || "El modelo terminó sin devolver texto.";
         history.push({role:"user",content:modelQuestion},{role:"assistant",content:answer});
+        const assistantLogEntry = conversationLog[conversationLog.length - 1];
+        if (assistantLogEntry && assistantLogEntry.role === "assistant") assistantLogEntry.content = answer || "El modelo terminó sin devolver texto.";
         compactMemory();
         const note = ramNoteForResponse(ramBefore);
         const noteNode = document.createElement("div");
@@ -1234,13 +1237,15 @@
         persistState();
       } catch (error) {
         answerNode.textContent = "Error al generar la respuesta: " + friendlyError(error);
+        const assistantLogEntry = conversationLog[conversationLog.length - 1];
+        if (assistantLogEntry && assistantLogEntry.role === "assistant") assistantLogEntry.content = answerNode.textContent;
+        persistState();
       } finally {
         generating = false;
         ui.thinking.classList.remove("on");
         updateControls();
         ui.chat.scrollTop = ui.chat.scrollHeight;
         if (activeEngine) ui.prompt.focus();
-        messageAttachments.forEach(item => { if (item.url) URL.revokeObjectURL(item.url); });
       }
     });
 
