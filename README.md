@@ -1,1 +1,1 @@
-# IA-local-xd
+Actualicé la documentación de SamuGPT Local: instalación PWA, preparación manual de Wllama/WASM, selección y descarga voluntaria de modelos GGUF, guardado en OPFS y arranque offline. Los modelos y los archivos del motor no se descargan al abrir la app.
