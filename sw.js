@@ -7,6 +7,7 @@ const SHELL_FILES = [
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
+  "./icon-512.webp",
   "./samugpt-logo.webp"
 ];
 const ENGINE_ASSETS = [
