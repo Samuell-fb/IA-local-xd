@@ -772,7 +772,7 @@
       try {
         localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-32)));
         localStorage.setItem(LOG_KEY, JSON.stringify(conversationLog.slice(-60)));
-        localStorage.setItem(MEMORY_KEY, memorySummary.slice(-3600));
+        localStorage.setItem(MEMORY_KEY, memorySummary.slice(-650));
       } catch (error) {
         console.warn("No se pudo guardar el historial local:", error);
       }
@@ -913,7 +913,7 @@
         return who + ": " + content;
       }).join("\n");
       memorySummary = (memorySummary ? memorySummary + "\n" : "") + extract;
-      memorySummary = memorySummary.slice(-3000);
+      memorySummary = memorySummary.slice(-650);
       persistState();
     }
 
@@ -963,6 +963,7 @@
 
     async function attachmentPromptContext(items) {
       const notes = [];
+      let remainingTextChars = 900;
       for (const item of items) {
         const file = item.file;
         const meta = attachmentMetadata(item);
@@ -970,7 +971,10 @@
         const isText = ["txt","md","csv","json","xml"].includes(ext) || ["text/plain","text/markdown","text/csv","application/json","application/xml"].includes(meta.type);
         if (isText && file && file.size <= 180000) {
           const text = await file.text();
-          notes.push("Contenido de " + meta.name + ":\n" + text.slice(0, 4500));
+          const excerpt = text.slice(0, remainingTextChars);
+          remainingTextChars -= excerpt.length;
+          if (excerpt) notes.push("Contenido de " + meta.name + ":\n" + excerpt);
+          else notes.push("Se adjuntó " + meta.name + ", pero su texto quedó fuera del límite de contexto de este turno.");
         } else if (meta.type.startsWith("image/")) {
           notes.push("Se adjuntó la imagen «" + meta.name + "». El modelo de texto actual no puede ver ni analizar píxeles.");
         } else if (meta.type.startsWith("video/")) {
@@ -1218,7 +1222,7 @@
         const modelQuestion = (question || "Revisa los archivos adjuntos.") + promptContext;
         answerNode.textContent = "Pensando...";
         const contextMemory = memoryForPrompt();
-        const messages = [systemPrompt].concat(contextMemory ? [{role:"system",content:contextMemory}] : [], history.slice(-8), [{role:"user",content:modelQuestion}]);
+        const messages = [systemPrompt].concat(contextMemory ? [{role:"system",content:contextMemory}] : [], history.slice(-4), [{role:"user",content:modelQuestion}]);
         const answer = await sendToEngine(messages);
         answerNode.textContent = answer || "El modelo terminó sin devolver texto.";
         history.push({role:"user",content:modelQuestion},{role:"assistant",content:answer});
