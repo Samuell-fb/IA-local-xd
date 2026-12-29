@@ -14,16 +14,20 @@ El emblema oficial de SamuGPT usa la paleta verde, verde lima, naranja y blanco.
 
 La interfaz conserva un fondo oscuro para dar contraste al emblema y utiliza acentos verdes y naranjas en botones, tarjetas, estados y controles.
 
-## Primer uso offline
+## Preparación completa para usar sin internet
 
-1. Abre la app con internet.
-2. Pulsa **Preparar motor offline** para guardar Wllama y los archivos WebAssembly.
-3. Abre el chat y toca el selector de modelo junto a **Enviar**.
-4. Elige uno de los modelos de la biblioteca o importa un archivo GGUF desde tu teléfono.
-5. Descarga el modelo elegido manualmente y cárgalo.
-6. Prueba una conversación, cierra la app y comprueba el arranque en modo avión.
+La primera visita desde GitHub Pages, la preparación del motor y la descarga o importación de al menos un GGUF requieren conexión. Después de ese único proceso, SamuGPT puede abrir su interfaz desde la caché local y ejecutar un modelo guardado sin internet.
 
-No se descarga ni carga un modelo automáticamente. El Service Worker usa la caché `samugpt-shell-v5` para distinguir la nueva interfaz.
+1. Abre e instala la PWA con conexión.
+2. Pulsa **Preparar SamuGPT para modo avión**. Guarda la interfaz, Wllama y los archivos WebAssembly.
+3. Descarga o importa manualmente un modelo GGUF. La app no descarga modelos al abrirse.
+4. Carga el modelo y genera una respuesta mientras aún tienes conexión.
+5. Cierra la app, activa modo avión y abre SamuGPT desde su icono.
+6. Carga manualmente el GGUF guardado y genera otra respuesta sin internet.
+
+La preparación no auto-carga el modelo, para evitar picos de memoria y cierres en teléfonos de 4 GB. El Service Worker usa la caché `samugpt-shell-v8` y una estrategia cache-first para la navegación. Wllama y WASM se guardan en `samugpt-wllama-4.1.0`; el GGUF permanece en OPFS.
+
+**Límite importante:** no es posible instalarla por primera vez desde cero sin conexión, porque el teléfono debe descargar la PWA desde GitHub Pages. Una vez preparada, el chat y la inferencia local funcionan sin red mientras Chrome conserve sus datos, las cachés y el modelo guardado.
 
 ## Chat y memoria
 
