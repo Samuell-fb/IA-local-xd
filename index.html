@@ -144,12 +144,89 @@
       .chat{padding-top:10px}.chat-welcome{margin-bottom:10px}
     }
 
+  
+    /* Experiencia de entrada y chat independiente */
+    .top,.panels{animation:appArrive .42s ease both}
+    .panels{animation-delay:.06s}
+    .intro-banner{animation:heroArrive .58s cubic-bezier(.2,.8,.2,1) both}
+    .intro-orbit:after{animation:orbitSpin 28s linear infinite}
+    @keyframes appArrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes heroArrive{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes orbitSpin{to{transform:rotate(360deg)}}
+    .chat-screen{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;min-height:0;background:radial-gradient(ellipse at 5% 0%,rgba(38,121,127,.19),transparent 37%),linear-gradient(155deg,#08131e,#060c13 76%);padding-top:env(safe-area-inset-top)}
+    .chat-screen.open{display:flex;animation:chatEntrance .3s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes chatEntrance{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(7,16,25,.91);backdrop-filter:blur(18px);flex-shrink:0}
+    .chat-head-copy{min-width:0;flex:1}
+    .chat-head-copy small{display:block;color:#7fa2b1;font-size:8px;font-weight:900;letter-spacing:1.1px;margin-bottom:4px}
+    .chat-head-copy strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+    .head-icon-btn{border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--text);border-radius:12px;padding:9px 11px;font-size:10px;font-weight:800;white-space:nowrap}
+    .chat-screen .chat{flex:1;min-height:0;padding:18px 14px 22px;scroll-padding-bottom:20px}
+    .chat-screen .composer{padding:9px 11px max(11px,env(safe-area-inset-bottom));}
+    .composer-note{font-size:8px}
+    .form{display:grid;grid-template-columns:38px minmax(0,1fr) auto 66px;gap:6px}
+    .field{width:100%;min-height:43px;padding:11px 12px}
+    .send-btn{min-width:0;padding:12px 9px}
+    .attach-btn{height:43px;width:38px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045);color:#c8e1e8;font-size:19px}
+    .model-picker{max-width:112px;height:43px;display:flex;align-items:center;gap:5px;justify-content:center;padding:0 9px;border:1px solid rgba(103,233,196,.25);border-radius:13px;background:rgba(103,233,196,.08);color:var(--mint);font-size:9px;font-weight:850;white-space:nowrap;overflow:hidden}
+    .model-picker span{overflow:hidden;text-overflow:ellipsis}
+    .pending-attachments{display:flex;gap:8px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:thin}
+    .pending-attachments:empty{display:none}
+    .attachment-card{position:relative;display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;padding:7px 9px;border:1px solid rgba(151,201,213,.16);border-radius:13px;background:rgba(255,255,255,.045);font-size:9px;color:#d9ebef}
+    .attachment-card img,.attachment-card video{display:block;width:44px;height:44px;object-fit:cover;border-radius:8px;background:#0a151f}
+    .attachment-card video{pointer-events:none}
+    .attachment-meta{min-width:0;max-width:160px}
+    .attachment-meta strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+    .attachment-meta small{display:block;color:var(--muted);font-size:8px;margin-top:3px}
+    .attachment-remove{align-self:flex-start;border:0;background:transparent;color:#ff9b9b;font-size:15px;padding:0 2px}
+    .message-attachments{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+    .message-attachment{display:flex;align-items:center;gap:9px;max-width:100%;padding:8px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(5,19,28,.2);font-size:9px}
+    .message-attachment img,.message-attachment video{display:block;max-width:min(100%,250px);max-height:220px;object-fit:contain;border-radius:9px;background:#050b11}
+    .message-attachment video{width:100%}
+    .message-attachment .doc-icon{width:35px;height:39px;display:grid;place-items:center;border-radius:8px;background:rgba(98,201,239,.12);color:var(--cyan);font-size:18px;flex:0 0 35px}
+    .message-attachment .doc-copy{min-width:0;overflow-wrap:anywhere}
+    .message-attachment .doc-copy strong{display:block;font-size:9px}
+    .message-attachment .doc-copy small{display:block;color:var(--muted);margin-top:3px}
+    .response-ram{margin:-4px 0 14px 4px;color:#7e9ba7;font:8px/1.45 ui-monospace,monospace;max-width:89%;overflow-wrap:anywhere}
+    .msg{animation:messageIn .22s ease both}
+    @keyframes messageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:14px;background:rgba(1,7,12,.72);backdrop-filter:blur(10px)}
+    .modal[hidden]{display:none}
+    .modal.open{animation:modalFade .18s ease both}
+    @keyframes modalFade{from{opacity:0}to{opacity:1}}
+    .modal-sheet{width:min(100%,520px);max-height:min(82dvh,720px);overflow:auto;border:1px solid rgba(155,211,220,.17);border-radius:24px;padding:17px;background:linear-gradient(150deg,#142837,#0b1722);box-shadow:0 24px 80px rgba(0,0,0,.48);animation:sheetUp .24s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes sheetUp{from{transform:translateY(18px)}to{transform:translateY(0)}}
+    .modal-head{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+    .modal-head h3{margin:0;flex:1;font-size:16px}
+    .modal-close{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);color:var(--text);padding:7px 10px}
+    .modal-sub{font-size:10px;line-height:1.55;color:var(--muted);margin:0 0 13px}
+    .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .choice-card{min-height:112px;text-align:left;padding:13px;border:1px solid rgba(103,233,196,.2);border-radius:16px;background:rgba(103,233,196,.055);color:var(--text)}
+    .choice-card b{display:block;font-size:11px;margin:9px 0 5px}
+    .choice-card small{display:block;color:var(--muted);font-size:9px;line-height:1.4}
+    .choice-icon{font-size:20px;color:var(--mint)}
+    .model-list{display:flex;flex-direction:column;gap:8px}
+    .model-option{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid rgba(151,201,213,.14);border-radius:14px;background:rgba(255,255,255,.035)}
+    .model-option-copy{min-width:0;flex:1}
+    .model-option-copy strong{display:block;font-size:10px}
+    .model-option-copy small{display:block;color:var(--muted);font-size:8px;line-height:1.45;margin-top:4px}
+    .model-option button{border:1px solid rgba(103,233,196,.28);border-radius:10px;background:rgba(103,233,196,.09);color:var(--mint);font-size:9px;font-weight:850;padding:9px 10px;white-space:nowrap}
+    .model-badge{display:inline-block;margin-top:5px;color:#8fe7cc;font-size:8px}
+    .model-badge.muted{color:#f1c47c}
+    .memory-preview{padding:12px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.035);white-space:pre-wrap;overflow-wrap:anywhere;color:#c4dbe1;font-size:10px;line-height:1.55;min-height:76px;max-height:42dvh;overflow:auto}
+    .modal-actions{display:flex;gap:8px;margin-top:12px}
+    .modal-actions button{flex:1;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.05);color:var(--text);padding:10px;font-size:9px;font-weight:800}
+    .modal-actions .danger{border-color:rgba(255,133,133,.25);color:#ffaaaa}
+    .model-limit-note{margin-top:12px;padding:10px;border:1px solid rgba(255,204,120,.16);border-radius:12px;background:rgba(255,204,120,.045);color:#cabb9e;font-size:8px;line-height:1.5}
+    @media(max-width:390px){.form{grid-template-columns:34px minmax(0,1fr) auto 58px;gap:5px}.attach-btn{width:34px}.model-picker{max-width:88px;padding:0 6px;font-size:8px}.send-btn{font-size:9px;padding-inline:5px}.choice-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
   </style>
 </head>
 <body>
   <header class="top">
     <div class="brand"><div class="logo">S</div><div style="min-width:0"><h1>SamuGPT <span>Local</span></h1><div class="sub"><span id="dot" class="dot"></span><span id="engine-label">Motor: sin preparar</span></div></div></div>
-    <div class="header-actions"><button id="install-app" class="small-btn install-btn" type="button">Instalar app</button><button id="toggle" class="small-btn" type="button">Ocultar ajustes</button></div>
+    <div class="header-actions"><button id="open-chat-home" class="small-btn" type="button">Abrir chat</button><button id="install-app" class="small-btn install-btn" type="button">Instalar app</button><button id="toggle" class="small-btn" type="button">Ajustes</button></div>
   </header>
 
   <section id="panels" class="panels">
@@ -231,7 +308,7 @@
     <p class="fine">Cuando termines la preparación y la descarga del modelo, podrás activar el modo avión y volver a abrir SamuGPT. El almacenamiento depende de las políticas de Android y Chrome; borrar los datos del navegador puede eliminarlo.</p>
   </section>
 
-  <main id="chat" class="chat" aria-live="polite">
+  <main id="chat-screen" class="chat-screen" aria-hidden="true"><header class="chat-head"><div class="chat-head-copy"><small>MODELO ACTIVO</small><strong id="chat-model-title">Sin modelo cargado</strong></div><button id="memory-view" class="head-icon-btn" type="button">🧠 Memoria</button><button id="back-home" class="head-icon-btn" type="button">Cerrar ✕</button></header><section id="chat" class="chat" aria-live="polite">
     <div class="chat-welcome">
       <div class="welcome-mark">S</div>
       <div class="welcome-eyebrow">TU ASISTENTE LOCAL</div>
@@ -241,14 +318,16 @@
     </div>
     <div class="msg ai"><div class="msg-label">SAMUGPT LOCAL</div>Primero prepara el motor offline y descarga o importa un modelo. No se iniciará ninguna descarga por sí sola.</div>
     <p class="welcome">Sin API de IA en la nube. El modelo se ejecuta localmente.</p>
-  </main>
-
-  <footer class="composer">
+  </section>
+    <footer class="composer">
     <div class="composer-note"><span class="privacy-dot"></span><span>Conversación local · Sin envío a una API externa</span></div>
     <div id="thinking" class="thinking"><span class="pulse"></span><span>Pensando...</span></div>
-    <form id="form" class="form"><input id="prompt" class="field" type="text" autocomplete="off" enterkeyhint="send" placeholder="Carga un modelo para comenzar..." disabled><button id="send" class="send-btn" type="submit" disabled>Enviar ↗</button></form>
+    <div id="pending-attachments" class="pending-attachments" aria-live="polite"></div><form id="form" class="form"><button id="attach-files" class="attach-btn" type="button" aria-label="Adjuntar archivos">＋</button><input id="prompt" class="field" type="text" autocomplete="off" enterkeyhint="send" placeholder="Carga un modelo para comenzar..." disabled><button id="model-picker" class="model-picker" type="button"><span id="composer-model-name">Modelo ▾</span></button><button id="send" class="send-btn" type="submit" disabled>Enviar ↗</button><input id="file-attachments" class="hidden" type="file" accept="image/*,video/*,.pdf,.txt,.md,.csv,.json,.xml,.doc,.docx" multiple></form>
   </footer>
+  </main>
 
+  <div id="model-modal" class="modal" hidden><div class="modal-sheet"><div class="modal-head"><h3 id="model-modal-title">Seleccionar modelo</h3><button id="model-modal-close" class="modal-close" type="button">Cerrar ✕</button></div><p id="model-modal-sub" class="modal-sub">Elige cómo quieres añadir o activar un modelo local.</p><div id="model-choice-view" class="choice-grid"><button id="manual-model-option" class="choice-card" type="button"><span class="choice-icon">＋</span><b>Importar desde archivo</b><small>Selecciona un GGUF guardado en tu teléfono.</small></button><button id="library-model-option" class="choice-card" type="button"><span class="choice-icon">▦</span><b>Elegir modelo de la app</b><small>Ver modelos disponibles y los que ya descargaste.</small></button></div><div id="model-list-view" class="hidden"><div id="model-list" class="model-list"></div><div class="model-limit-note">Los modelos de texto actuales funcionan con Wllama/GGUF. Los modelos de visión y generación de imágenes requieren un motor diferente y no se pueden cargar aquí todavía.</div><div class="modal-actions"><button id="model-list-back" type="button">← Volver</button></div></div></div></div>
+  <div id="memory-modal" class="modal" hidden><div class="modal-sheet"><div class="modal-head"><h3>Memoria de SamuGPT</h3><button id="memory-close" class="modal-close" type="button">Cerrar ✕</button></div><p class="modal-sub">Memoria local guardada en este navegador. Se incorpora al contexto de futuras respuestas, junto con los últimos mensajes.</p><div id="memory-text" class="memory-preview">Todavía no hay recuerdos guardados.</div><div class="modal-actions"><button id="memory-clear" class="danger" type="button">Borrar memoria e historial</button></div></div></div>
   <script type="module">
     const WLLAMA_VERSION = "4.1.0";
     const MODELS = {
@@ -285,14 +364,28 @@
       panels:$("panels"), toggle:$("toggle"), install:$("install-app"), engine:$("btn-engine"), engineCache:$("engine-cache-status"),
       modelSelect:$("model-select"), modelDescription:$("model-description"), download:$("btn-download"), load:$("btn-load"),
       remove:$("btn-delete"), import:$("btn-import"), file:$("file-gguf"), saved:$("saved-status"),
-      chat:$("chat"), form:$("form"), prompt:$("prompt"), send:$("send"), thinking:$("thinking")
+      chat:$("chat"), chatScreen:$("chat-screen"), chatModelTitle:$("chat-model-title"), openChatHome:$("open-chat-home"), backHome:$("back-home"),
+      form:$("form"), prompt:$("prompt"), send:$("send"), thinking:$("thinking"),
+      modelPicker:$("model-picker"), composerModelName:$("composer-model-name"), modelModal:$("model-modal"), modelModalTitle:$("model-modal-title"),
+      modelModalSub:$("model-modal-sub"), modelChoiceView:$("model-choice-view"), modelListView:$("model-list-view"), modelList:$("model-list"),
+      manualModelOption:$("manual-model-option"), libraryModelOption:$("library-model-option"), modelListBack:$("model-list-back"), modelModalClose:$("model-modal-close"),
+      memoryView:$("memory-view"), memoryModal:$("memory-modal"), memoryText:$("memory-text"), memoryClose:$("memory-close"), memoryClear:$("memory-clear"),
+      attachFiles:$("attach-files"), attachmentInput:$("file-attachments"), pendingAttachments:$("pending-attachments")
     };
 
     let activeEngine = null;
     let WllamaClass = null;
     let busy = false;
     let generating = false;
-    let history = [];
+    const HISTORY_KEY = "samugpt-history-v2";
+    const LOG_KEY = "samugpt-chat-log-v2";
+    const MEMORY_KEY = "samugpt-memory-v2";
+    let history = safeReadJSON(HISTORY_KEY, []);
+    let conversationLog = safeReadJSON(LOG_KEY, []);
+    let memorySummary = localStorage.getItem(MEMORY_KEY) || "";
+    let selectedAttachments = [];
+    let chatStarted = conversationLog.length > 0;
+    let activeModelLabel = localStorage.getItem("samugpt-active-model") || "Sin modelo cargado";
     let swRegistration = null;
     let enginePrepared = false;
     let deferredInstallPrompt = null;
@@ -324,6 +417,8 @@
       ui.load.disabled = busy || generating;
       ui.remove.disabled = busy || generating;
       ui.import.disabled = busy || generating;
+      ui.modelPicker.disabled = busy || generating;
+      ui.attachFiles.disabled = busy || generating;
     }
 
     function setBusy(value) {
@@ -538,7 +633,8 @@
       try {
         setStatus("Guardando GGUF importado...", file.name + " · " + formatMB(file.size) + ".", 0, "loading");
         const saved = await saveBlobToOPFS(file, "manual-import.gguf");
-        await loadModelFile(saved, "GGUF importado");
+        localStorage.setItem("samugpt-imported-model-name", file.name);
+        await loadModelFile(saved, file.name);
       } finally {
         setBusy(false);
         await updateSavedStatus();
@@ -574,7 +670,10 @@
         setStatus("Cargando modelo en memoria...", label + " · " + formatMB(file.size) + " · contexto 768 · 1 hilo.", 0.12, "loading");
         await engine.loadModel([file], {n_ctx:768, n_threads:1, n_gpu_layers:0});
         activeEngine = engine;
+        activeModelLabel = label;
+        localStorage.setItem("samugpt-active-model", label);
         ui.label.textContent = "Motor: Wllama 4.1 · GGUF local";
+        updateActiveModelLabels();
         setStatus("Modelo listo", label + " cargado. Las respuestas se generan en el teléfono.", 1, "ready");
       } catch (error) {
         try { await engine.exit(); } catch (_) {}
@@ -657,7 +756,74 @@
       window.setInterval(update, 2000);
     }
 
-    function addMessage(role, text) {
+    function safeReadJSON(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || "null");
+        return Array.isArray(value) ? value : fallback;
+      } catch (_) { return fallback; }
+    }
+
+    function fileSizeLabel(size) {
+      if (!Number.isFinite(size)) return "Archivo adjunto";
+      return size >= 1048576 ? (size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(size / 1024)) + " KB";
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-32)));
+        localStorage.setItem(LOG_KEY, JSON.stringify(conversationLog.slice(-60)));
+        localStorage.setItem(MEMORY_KEY, memorySummary.slice(-3600));
+      } catch (error) {
+        console.warn("No se pudo guardar el historial local:", error);
+      }
+      renderMemoryPreview();
+    }
+
+    function attachmentMetadata(item) {
+      const file = item.file || null;
+      return {
+        name: item.name || (file && file.name) || "Archivo adjunto",
+        type: item.type || (file && file.type) || "application/octet-stream",
+        size: Number(item.size || (file && file.size) || 0)
+      };
+    }
+
+    function renderAttachment(target, item) {
+      const meta = attachmentMetadata(item);
+      const wrap = document.createElement("div");
+      wrap.className = "message-attachment";
+      const url = item.url || (item.file instanceof Blob ? URL.createObjectURL(item.file) : "");
+      if (meta.type.startsWith("image/") && url) {
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = meta.name;
+        image.loading = "lazy";
+        wrap.appendChild(image);
+      } else if (meta.type.startsWith("video/") && url) {
+        const video = document.createElement("video");
+        video.src = url;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        wrap.appendChild(video);
+      } else {
+        const icon = document.createElement("div");
+        icon.className = "doc-icon";
+        icon.textContent = meta.type === "application/pdf" || /\.pdf$/i.test(meta.name) ? "PDF" : "▤";
+        wrap.appendChild(icon);
+      }
+      const copy = document.createElement("div");
+      copy.className = "doc-copy";
+      const name = document.createElement("strong");
+      name.textContent = meta.name;
+      const size = document.createElement("small");
+      size.textContent = fileSizeLabel(meta.size) + (url ? "" : " · vista previa no guardada");
+      copy.append(name, size);
+      wrap.appendChild(copy);
+      target.appendChild(wrap);
+    }
+
+    function addMessage(role, text, attachments = [], persist = true, ramNote = "") {
       const node = document.createElement("div");
       node.className = "msg " + (role === "user" ? "user" : "ai");
       if (role !== "user") {
@@ -669,9 +835,242 @@
       const body = document.createElement("div");
       body.textContent = text;
       node.appendChild(body);
+      if (attachments && attachments.length) {
+        const group = document.createElement("div");
+        group.className = "message-attachments";
+        attachments.forEach(item => renderAttachment(group, item));
+        node.appendChild(group);
+      }
       ui.chat.appendChild(node);
+      if (role !== "user" && ramNote) {
+        const note = document.createElement("div");
+        note.className = "response-ram";
+        note.textContent = ramNote;
+        ui.chat.appendChild(note);
+      }
       ui.chat.scrollTop = ui.chat.scrollHeight;
+      if (persist) {
+        conversationLog.push({
+          role: role === "user" ? "user" : "assistant",
+          content: String(text || ""),
+          attachments: (attachments || []).map(attachmentMetadata),
+          ramNote: ramNote || ""
+        });
+        conversationLog = conversationLog.slice(-60);
+        persistState();
+      }
       return body;
+    }
+
+    function restoreConversation() {
+      if (!conversationLog.length) {
+        updateActiveModelLabels();
+        return;
+      }
+      ui.chat.innerHTML = "";
+      for (const entry of conversationLog) {
+        addMessage(entry.role, entry.content, entry.attachments || [], false, entry.ramNote || "");
+      }
+      ui.chat.scrollTop = ui.chat.scrollHeight;
+      chatStarted = true;
+      updateActiveModelLabels();
+    }
+
+    function ensureChatStarted() {
+      if (chatStarted) return;
+      ui.chat.innerHTML = "";
+      chatStarted = true;
+    }
+
+    function updateActiveModelLabels() {
+      const label = activeEngine ? activeModelLabel : (activeModelLabel || "Sin modelo cargado");
+      ui.chatModelTitle.textContent = label;
+      ui.composerModelName.textContent = label === "Sin modelo cargado" ? "Modelo ▾" : label.replace(/ Instruct$/i, "");
+    }
+
+    function openChat() {
+      ui.chatScreen.classList.add("open");
+      ui.chatScreen.setAttribute("aria-hidden", "false");
+      window.setTimeout(() => { if (activeEngine) ui.prompt.focus(); }, 180);
+    }
+
+    function closeChat() {
+      ui.chatScreen.classList.remove("open");
+      ui.chatScreen.setAttribute("aria-hidden", "true");
+    }
+
+    function renderMemoryPreview() {
+      if (!ui.memoryText) return;
+      ui.memoryText.textContent = memorySummary || "Todavía no hay recuerdos resumidos. SamuGPT conservará los últimos mensajes y los incorporará a futuras respuestas.";
+    }
+
+    function compactMemory() {
+      if (history.length <= 12) return;
+      const old = history.splice(0, 4);
+      const extract = old.map(item => {
+        const who = item.role === "user" ? "Usuario" : "SamuGPT";
+        const content = String(item.content || "").replace(/\s+/g, " ").slice(0, 250);
+        return who + ": " + content;
+      }).join("\n");
+      memorySummary = (memorySummary ? memorySummary + "\n" : "") + extract;
+      memorySummary = memorySummary.slice(-3000);
+      persistState();
+    }
+
+    function memoryForPrompt() {
+      return memorySummary ? "Memoria persistente de conversaciones anteriores (puede contener detalles resumidos; úsala solo cuando sea pertinente):\n" + memorySummary : "";
+    }
+
+    function currentHeapMB() {
+      const memory = performance && performance.memory;
+      return memory && Number.isFinite(memory.usedJSHeapSize) ? memory.usedJSHeapSize / 1048576 : null;
+    }
+
+    function ramNoteForResponse(before) {
+      const after = currentHeapMB();
+      if (after === null) return "RAM por respuesta: no disponible en este navegador. El motor WebAssembly tampoco está incluido en el medidor del heap JS.";
+      const delta = before === null ? "" : " · cambio " + (after - before >= 0 ? "+" : "") + (after - before).toFixed(1) + " MB";
+      return "RAM navegador aprox.: heap JavaScript " + after.toFixed(1) + " MB" + delta + ". No incluye WebAssembly ni la RAM de Android.";
+    }
+
+    function renderPendingAttachments() {
+      ui.pendingAttachments.innerHTML = "";
+      selectedAttachments.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "attachment-card";
+        const meta = attachmentMetadata(item);
+        if (meta.type.startsWith("image/") && item.url) {
+          const img = document.createElement("img"); img.src = item.url; img.alt = meta.name; card.appendChild(img);
+        } else if (meta.type.startsWith("video/") && item.url) {
+          const video = document.createElement("video"); video.src = item.url; video.muted = true; video.playsInline = true; card.appendChild(video);
+        } else {
+          const icon = document.createElement("span"); icon.textContent = "▤"; icon.style.fontSize = "19px"; card.appendChild(icon);
+        }
+        const metaBox = document.createElement("div"); metaBox.className = "attachment-meta";
+        const strong = document.createElement("strong"); strong.textContent = meta.name;
+        const small = document.createElement("small"); small.textContent = fileSizeLabel(meta.size);
+        metaBox.append(strong, small);
+        const remove = document.createElement("button"); remove.className = "attachment-remove"; remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", "Quitar " + meta.name);
+        remove.addEventListener("click", () => {
+          if (item.url) URL.revokeObjectURL(item.url);
+          selectedAttachments.splice(index, 1);
+          renderPendingAttachments();
+        });
+        card.append(metaBox, remove);
+        ui.pendingAttachments.appendChild(card);
+      });
+    }
+
+    async function attachmentPromptContext(items) {
+      const notes = [];
+      for (const item of items) {
+        const file = item.file;
+        const meta = attachmentMetadata(item);
+        const ext = meta.name.split(".").pop().toLowerCase();
+        const isText = ["txt","md","csv","json","xml"].includes(ext) || ["text/plain","text/markdown","text/csv","application/json","application/xml"].includes(meta.type);
+        if (isText && file && file.size <= 180000) {
+          const text = await file.text();
+          notes.push("Contenido de " + meta.name + ":\n" + text.slice(0, 4500));
+        } else if (meta.type.startsWith("image/")) {
+          notes.push("Se adjuntó la imagen «" + meta.name + "». El modelo de texto actual no puede ver ni analizar píxeles.");
+        } else if (meta.type.startsWith("video/")) {
+          notes.push("Se adjuntó el vídeo «" + meta.name + "». El modelo actual no puede reproducirlo ni analizar sus fotogramas.");
+        } else {
+          notes.push("Se adjuntó el documento «" + meta.name + "» (" + fileSizeLabel(meta.size) + "). Su contenido no se extrajo automáticamente.");
+        }
+      }
+      return notes.length ? "\n\n[Archivos adjuntos]\n" + notes.join("\n\n") : "";
+    }
+
+    function showModelModal(view = "choice") {
+      ui.modelModal.hidden = false;
+      ui.modelModal.classList.add("open");
+      setModelModalView(view);
+    }
+
+    function closeModelModal() {
+      ui.modelModal.classList.remove("open");
+      ui.modelModal.hidden = true;
+    }
+
+    function setModelModalView(view) {
+      const choosing = view === "choice";
+      ui.modelChoiceView.classList.toggle("hidden", !choosing);
+      ui.modelListView.classList.toggle("hidden", choosing);
+      ui.modelModalTitle.textContent = choosing ? "Seleccionar modelo" : "Biblioteca de modelos";
+      ui.modelModalSub.textContent = choosing ? "Importa un GGUF propio o elige un modelo de la biblioteca de SamuGPT." : "Se muestran los modelos incluidos y los archivos que ya guardaste en este dispositivo.";
+      if (!choosing) renderModelList();
+    }
+
+    async function renderModelList() {
+      ui.modelList.innerHTML = "";
+      for (const [id, model] of Object.entries(MODELS)) {
+        const file = await getStoredFile(model.file);
+        const row = document.createElement("div"); row.className = "model-option";
+        const copy = document.createElement("div"); copy.className = "model-option-copy";
+        const name = document.createElement("strong"); name.textContent = model.name;
+        const detail = document.createElement("small"); detail.textContent = "GGUF · " + model.size + " · " + model.description;
+        const badge = document.createElement("span"); badge.className = "model-badge" + (file ? "" : " muted"); badge.textContent = file ? "✓ Descargado en este dispositivo" : "Disponible en la biblioteca";
+        copy.append(name, detail, badge);
+        const action = document.createElement("button"); action.type = "button"; action.textContent = file ? "Cargar" : "Descargar";
+        action.addEventListener("click", async () => {
+          try {
+            ui.modelSelect.value = id;
+            closeModelModal();
+            if (file) await loadSelectedSavedModel();
+            else { await downloadSelectedModel(); await loadSelectedSavedModel(); }
+            openChat();
+          } catch (error) {
+            setStatus("No se pudo activar el modelo", friendlyError(error), 0, "error");
+          }
+        });
+        row.append(copy, action); ui.modelList.appendChild(row);
+      }
+      const imported = await getStoredFile("manual-import.gguf");
+      if (imported) {
+        const row = document.createElement("div"); row.className = "model-option";
+        const copy = document.createElement("div"); copy.className = "model-option-copy";
+        const name = document.createElement("strong"); name.textContent = localStorage.getItem("samugpt-imported-model-name") || "GGUF importado";
+        const detail = document.createElement("small"); detail.textContent = "Modelo local · " + fileSizeLabel(imported.size);
+        const badge = document.createElement("span"); badge.className = "model-badge"; badge.textContent = "✓ Archivo importado";
+        copy.append(name, detail, badge);
+        const action = document.createElement("button"); action.type = "button"; action.textContent = "Cargar";
+        action.addEventListener("click", async () => {
+          try { closeModelModal(); await loadModelFile(imported, name.textContent); openChat(); }
+          catch (error) { setStatus("No se pudo cargar el modelo", friendlyError(error), 0, "error"); }
+        });
+        row.append(copy, action); ui.modelList.appendChild(row);
+      }
+      const visionRow = document.createElement("div"); visionRow.className = "model-option";
+      const visionCopy = document.createElement("div"); visionCopy.className = "model-option-copy";
+      const visionName = document.createElement("strong"); visionName.textContent = "SmolVLM-256M-Instruct · visión";
+      const visionDetail = document.createElement("small"); visionDetail.textContent = "Modelo pequeño para describir imágenes y responder preguntas visuales. Requiere un motor multimodal distinto de Wllama.";
+      const visionBadge = document.createElement("span"); visionBadge.className = "model-badge muted"; visionBadge.textContent = "Investigado · aún no instalable en esta versión";
+      visionCopy.append(visionName, visionDetail, visionBadge);
+      const visionAction = document.createElement("button"); visionAction.type = "button"; visionAction.textContent = "No disponible"; visionAction.disabled = true;
+      visionRow.append(visionCopy, visionAction); ui.modelList.appendChild(visionRow);
+    }
+
+    function showMemoryModal() {
+      renderMemoryPreview();
+      ui.memoryModal.hidden = false;
+      ui.memoryModal.classList.add("open");
+    }
+
+    function closeMemoryModal() {
+      ui.memoryModal.classList.remove("open");
+      ui.memoryModal.hidden = true;
+    }
+
+    async function clearPersistentMemory() {
+      if (!window.confirm("¿Borrar la memoria y el historial guardados en este dispositivo?")) return;
+      memorySummary = "";
+      history = [];
+      conversationLog = [];
+      persistState();
+      ui.chat.innerHTML = '<div class="chat-welcome"><div class="welcome-mark">S</div><div class="welcome-eyebrow">TU ASISTENTE LOCAL</div><h2>Hola, soy SamuGPT</h2><p>La memoria está vacía. Puedes comenzar una conversación nueva.</p><div class="privacy-chip"><span class="privacy-dot"></span> Tus mensajes se procesan en este dispositivo</div></div>';
+      chatStarted = false;
+      closeMemoryModal();
     }
 
     async function sendToEngine(messages) {
@@ -697,7 +1096,34 @@
 
     ui.toggle.addEventListener("click", () => {
       const hidden = ui.panels.classList.toggle("hide");
-      ui.toggle.textContent = hidden ? "Mostrar ajustes" : "Ocultar ajustes";
+      ui.toggle.textContent = hidden ? "Ajustes" : "Ajustes";
+    });
+    ui.openChatHome.addEventListener("click", openChat);
+    ui.backHome.addEventListener("click", closeChat);
+    ui.modelPicker.addEventListener("click", () => showModelModal("choice"));
+    ui.modelModalClose.addEventListener("click", closeModelModal);
+    ui.modelModal.addEventListener("click", event => { if (event.target === ui.modelModal) closeModelModal(); });
+    ui.manualModelOption.addEventListener("click", () => { closeModelModal(); ui.file.click(); });
+    ui.libraryModelOption.addEventListener("click", () => setModelModalView("list"));
+    ui.modelListBack.addEventListener("click", () => setModelModalView("choice"));
+    ui.memoryView.addEventListener("click", showMemoryModal);
+    ui.memoryClose.addEventListener("click", closeMemoryModal);
+    ui.memoryModal.addEventListener("click", event => { if (event.target === ui.memoryModal) closeMemoryModal(); });
+    ui.memoryClear.addEventListener("click", clearPersistentMemory);
+    ui.attachFiles.addEventListener("click", () => ui.attachmentInput.click());
+    ui.attachmentInput.addEventListener("change", event => {
+      const files = Array.from(event.target.files || []);
+      event.target.value = "";
+      for (const file of files) {
+        if (selectedAttachments.length >= 6) break;
+        if (file.size > 80 * 1024 * 1024) { setStatus("Archivo demasiado grande", file.name + " supera el límite de 80 MB por archivo.", 0, "error"); continue; }
+        selectedAttachments.push({file, name:file.name, type:file.type || "application/octet-stream", size:file.size, url:URL.createObjectURL(file)});
+      }
+      renderPendingAttachments();
+      if (files.length) openChat();
+    });
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape") { closeModelModal(); closeMemoryModal(); }
     });
 
     function isStandaloneApp() {
@@ -767,26 +1193,45 @@
       const file = event.target.files && event.target.files[0];
       event.target.value = "";
       if (!file || busy || generating) return;
-      try { await importLocalGGUF(file); }
+      try { await importLocalGGUF(file); closeModelModal(); openChat(); }
       catch (error) { setStatus("No se pudo importar el GGUF", friendlyError(error), 0, "error"); }
     });
 
     ui.form.addEventListener("submit", async event => {
       event.preventDefault();
       const question = ui.prompt.value.trim();
-      if (!question || !activeEngine || busy || generating) return;
+      if ((!question && !selectedAttachments.length) || !activeEngine || busy || generating) return;
+      openChat();
+      ensureChatStarted();
       ui.prompt.value = "";
-      addMessage("user", question);
+      const messageAttachments = selectedAttachments.slice();
+      selectedAttachments = [];
+      renderPendingAttachments();
+      const promptContext = await attachmentPromptContext(messageAttachments);
+      const modelQuestion = (question || "Revisa los archivos adjuntos.") + promptContext;
+      addMessage("user", question || "Archivos adjuntos", messageAttachments);
       const answerNode = addMessage("assistant", "");
       generating = true;
       ui.thinking.classList.add("on");
       updateControls();
+      const ramBefore = currentHeapMB();
       try {
-        const messages = [systemPrompt].concat(history.slice(-4), [{role:"user",content:question}]);
+        const contextMemory = memoryForPrompt();
+        const messages = [systemPrompt].concat(contextMemory ? [{role:"system",content:contextMemory}] : [], history.slice(-8), [{role:"user",content:modelQuestion}]);
         const answer = await sendToEngine(messages);
         answerNode.textContent = answer || "El modelo terminó sin devolver texto.";
-        history.push({role:"user",content:question},{role:"assistant",content:answer});
-        if (history.length > 8) history = history.slice(-8);
+        history.push({role:"user",content:modelQuestion},{role:"assistant",content:answer});
+        compactMemory();
+        const note = ramNoteForResponse(ramBefore);
+        const noteNode = document.createElement("div");
+        noteNode.className = "response-ram";
+        noteNode.textContent = note;
+        answerNode.parentElement.insertAdjacentElement("afterend", noteNode);
+        if (conversationLog.length) {
+          const lastAssistant = conversationLog[conversationLog.length - 1];
+          if (lastAssistant && lastAssistant.role === "assistant") lastAssistant.ramNote = note;
+        }
+        persistState();
       } catch (error) {
         answerNode.textContent = "Error al generar la respuesta: " + friendlyError(error);
       } finally {
@@ -795,6 +1240,7 @@
         updateControls();
         ui.chat.scrollTop = ui.chat.scrollHeight;
         if (activeEngine) ui.prompt.focus();
+        messageAttachments.forEach(item => { if (item.url) URL.revokeObjectURL(item.url); });
       }
     });
 
@@ -804,6 +1250,9 @@
     installServiceWorker();
     updateModelDescription();
     updateSavedStatus();
+    updateActiveModelLabels();
+    restoreConversation();
+    renderMemoryPreview();
     setStatus("Modo manual activado", "No hay descargas automáticas. Prepara el motor, descarga un modelo y cárgalo cuando tú lo decidas.", 0, "loading");
     if (navigator.serviceWorker) {
       navigator.serviceWorker.addEventListener("controllerchange", () => {
