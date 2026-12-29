@@ -16,33 +16,180 @@
   <link rel="apple-touch-icon" href="./icon-192.png">
   <title>SamuGPT Local · Offline</title>
   <style>
-    :root{color-scheme:dark;--bg:#07111a;--panel:#101f2b;--panel2:#142938;--line:#28404e;--text:#edf7fb;--muted:#9bb0bb;--mint:#55e0bd;--cyan:#56c9f2;--red:#ff7777;--amber:#ffc66d;--radius:18px}
-    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 0 0,#153343 0,transparent 42%),linear-gradient(155deg,#08131d,#050b12)}
-    button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.42;cursor:not-allowed}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;background:#07131de8;border-bottom:1px solid var(--line);flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#06201d;font-weight:900;background:linear-gradient(135deg,var(--mint),var(--cyan));flex-shrink:0}.brand h1{font-size:14px;margin:0 0 3px}.sub{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}.dot.ready{background:var(--mint)}.dot.error{background:var(--red)}.small-btn,.action-btn,.send-btn{border:1px solid var(--line);border-radius:13px;color:var(--text);background:#ffffff0b;padding:10px 11px;font-size:11px;font-weight:750}.small-btn{white-space:nowrap}.header-actions{display:flex;align-items:center;gap:7px}.install-btn{border-color:#55e0bd66;color:var(--mint);background:#55e0bd12}.install-btn[hidden]{display:none}.panels{padding:10px 12px 3px;overflow:auto;max-height:54dvh;flex-shrink:0}.panels.hide{display:none}.panel{background:linear-gradient(145deg,#142938ee,#0c1b26ee);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:9px}.status-row,.panel-head{display:flex;justify-content:space-between;gap:9px;align-items:center}.status-title{font-size:12px;font-weight:800;line-height:1.35}.percent{font:700 11px ui-monospace,monospace;color:var(--cyan);white-space:nowrap}.track{height:7px;border-radius:20px;overflow:hidden;background:#ffffff16;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8d84ff,var(--cyan),var(--mint));transition:width .2s}.detail{font-size:10px;color:var(--muted);line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}.model-select{width:100%;margin-top:8px;background:#132633;color:var(--text);border:1px solid #ffffff24;border-radius:12px;padding:11px;font-size:12px}.model-description{font-size:10px;color:var(--muted);line-height:1.45;margin:7px 1px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.action-btn{min-height:53px;text-align:left;padding:10px 11px;background:#ffffff08}.action-btn.primary{border-color:#55e0bd55;background:#55e0bd0e}.action-btn.secondary{border-color:#56c9f255;background:#56c9f20e}.action-btn b{display:block;font-size:11px}.action-btn small{display:block;color:var(--muted);font-size:9px;font-weight:500;margin-top:4px;line-height:1.3}.fine{color:#90a7b2;font-size:9px;line-height:1.5;margin:7px 2px 3px}.notice{border:1px solid #ffc66d55;background:#ffc66d0c;color:#d7c49e;padding:9px 10px;border-radius:12px;font-size:9px;line-height:1.45;margin:0 0 9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.metric span{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}.metric strong{display:block;font-size:10px;overflow-wrap:anywhere}.ram-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;font-weight:750}.ram-top strong{color:var(--mint);font:700 10px ui-monospace,monospace}.ram-track{height:6px;border-radius:20px;background:#ffffff13;overflow:hidden;margin-top:8px}.ram-fill{height:100%;width:0;background:var(--mint)}.device-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:10px;color:var(--muted)}.device-grid strong{color:var(--text);font-weight:650;overflow-wrap:anywhere}.ua{grid-column:1/-1;line-height:1.35}.chat{flex:1;min-height:75px;overflow:auto;padding:14px 13px 18px;scroll-behavior:smooth}.msg{max-width:91%;width:fit-content;margin:0 0 10px;padding:11px 13px;border-radius:17px;background:#142735;border:1px solid #ffffff12;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{border-top-left-radius:5px}.msg.user{margin-left:auto;color:#05201d;background:linear-gradient(135deg,#5ce4bc,#46c4e9);border:0;font-weight:550;border-top-right-radius:5px}.msg-label{font-size:9px;letter-spacing:.3px;color:var(--mint);font-weight:850;margin-bottom:4px}.welcome{font-size:10px;color:var(--muted);text-align:center;line-height:1.45;margin:4px 8px 0}.composer{flex-shrink:0;padding:8px 11px max(10px,env(safe-area-inset-bottom));background:#07131df0;border-top:1px solid var(--line)}.thinking{display:none;align-items:center;gap:7px;color:var(--mint);font-size:10px;padding:0 7px 7px}.thinking.on{display:flex}.pulse{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse .8s infinite alternate}@keyframes pulse{to{opacity:.3;transform:scale(.7)}}.form{display:flex;gap:8px;align-items:center}.field{flex:1;min-width:0;background:#132633;color:var(--text);border:1px solid #ffffff1c;border-radius:14px;padding:13px 14px;font-size:13px;outline:0}.field:focus{border-color:#55e0bd99}.send-btn{min-width:74px;background:linear-gradient(135deg,var(--mint),var(--cyan));border:0;color:#06201d;padding:13px 15px}.send-btn:disabled{background:#223641;color:#7d929d;opacity:1}.hidden{display:none!important}@media(min-width:720px){body{max-width:760px;margin:0 auto;border-inline:1px solid var(--line)}.panels{max-height:420px}.msg{max-width:78%}}
+
+    :root{
+      color-scheme:dark;
+      --bg:#071019;--surface:#101d2a;--surface-2:#142635;--line:rgba(161,205,219,.13);
+      --text:#eff9fc;--muted:#8fa8b4;--mint:#67e9c4;--cyan:#62c9ef;--amber:#ffcc78;--red:#ff8585;
+      --radius:21px;--shadow:0 18px 50px rgba(0,0,0,.23)
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 12% -8%,rgba(44,129,132,.26),transparent 38%),radial-gradient(ellipse at 100% 35%,rgba(40,111,150,.12),transparent 34%),linear-gradient(155deg,#08131e,#060c13 76%)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(170,220,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(170,220,230,.05) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+    button,input,select{font:inherit}
+    button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    button:active:not(:disabled){transform:scale(.985)}
+    button:disabled{opacity:.42;cursor:not-allowed}
+    .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top)) 15px 12px;background:rgba(7,16,25,.84);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);flex-shrink:0}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .logo{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;color:#06211e;font-size:25px;font-weight:950;background:linear-gradient(140deg,#6cf0c8,#66c9f3);box-shadow:0 5px 24px rgba(85,224,189,.20);flex-shrink:0}
+    .brand h1{font-size:15px;letter-spacing:-.35px;margin:0 0 4px;font-weight:850}
+    .brand h1 span{color:var(--mint);font-weight:650}
+    .sub{font-size:9px;letter-spacing:.55px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;box-shadow:0 0 10px currentColor}
+    .dot.ready{background:var(--mint);color:var(--mint)}.dot.error{background:var(--red);color:var(--red)}
+    .header-actions{display:flex;align-items:center;gap:7px}
+    .small-btn{white-space:nowrap;border:1px solid var(--line);border-radius:12px;color:#dcebf0;background:rgba(255,255,255,.045);padding:9px 11px;font-size:10px;font-weight:800}
+    .install-btn{border-color:rgba(103,233,196,.38);color:var(--mint);background:rgba(103,233,196,.09)}
+    .install-btn[hidden]{display:none}
+    .panels{position:relative;z-index:1;padding:12px 13px 5px;overflow:auto;max-height:51dvh;flex-shrink:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(116,169,184,.3) transparent}
+    .panels.hide{display:none}
+    .intro-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:137px;padding:18px 17px;margin-bottom:11px;border:1px solid rgba(103,233,196,.18);border-radius:24px;background:linear-gradient(115deg,rgba(22,57,65,.94),rgba(14,31,46,.97) 63%,rgba(14,39,53,.92));box-shadow:var(--shadow)}
+    .intro-banner:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-50px;top:-86px;border-radius:50%;background:rgba(88,220,192,.13);filter:blur(3px)}
+    .intro-banner:after{content:"";position:absolute;z-index:-1;width:140px;height:140px;right:52px;bottom:-112px;border-radius:50%;border:1px solid rgba(103,233,196,.14);box-shadow:0 0 0 18px rgba(103,233,196,.025),0 0 0 36px rgba(103,233,196,.02)}
+    .intro-copy{min-width:0;max-width:290px}
+    .eyebrow{display:flex;align-items:center;gap:7px;color:#9be9d5;font-size:8px;font-weight:850;letter-spacing:1.25px;text-transform:uppercase}
+    .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+    .intro-copy h2{font-size:23px;line-height:1.12;letter-spacing:-.9px;margin:10px 0 6px;font-weight:850}
+    .intro-copy h2 em{font-style:normal;color:var(--mint)}
+    .intro-copy p{font-size:10px;line-height:1.48;color:#b4c8d0;margin:0;max-width:255px}
+    .intro-orbit{width:82px;height:82px;flex:0 0 82px;display:grid;place-items:center;position:relative;border-radius:50%;border:1px solid rgba(103,233,196,.28);background:radial-gradient(circle,rgba(103,233,196,.19),rgba(103,233,196,.025) 68%);box-shadow:0 0 35px rgba(103,233,196,.12),inset 0 0 20px rgba(103,233,196,.08)}
+    .intro-orbit:before,.intro-orbit:after{content:"";position:absolute;inset:9px;border:1px solid rgba(98,201,239,.24);border-radius:50%}
+    .intro-orbit:after{inset:-8px;border-style:dashed;opacity:.55}
+    .intro-orbit span{font-size:31px;font-weight:950;letter-spacing:-3px;color:var(--mint);text-shadow:0 0 22px rgba(103,233,196,.4)}
+    .panel{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(19,36,51,.96),rgba(12,25,37,.98));border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:0 10px 28px rgba(0,0,0,.13)}
+    .panel-head{display:flex;justify-content:space-between;gap:9px;align-items:center}
+    .step-title{display:flex;align-items:center;gap:10px;min-width:0}
+    .step-number{width:33px;height:33px;display:grid;place-items:center;flex:0 0 33px;border-radius:11px;background:rgba(103,233,196,.10);border:1px solid rgba(103,233,196,.18);color:var(--mint);font:800 11px ui-monospace,monospace}
+    .step-copy small{display:block;color:#83a4b0;font-size:8px;letter-spacing:1px;font-weight:850;margin-bottom:3px}
+    .step-copy strong{display:block;font-size:12px;letter-spacing:-.15px}
+    .section-tag{font-size:8px;color:#9bc8c8;padding:6px 8px;border:1px solid rgba(103,233,196,.16);border-radius:30px;background:rgba(103,233,196,.06);white-space:nowrap}
+    .status-panel{padding:14px 15px;background:linear-gradient(115deg,rgba(19,43,54,.98),rgba(16,30,44,.98))}
+    .status-row{display:flex;align-items:center;gap:10px}
+    .status-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:12px;background:rgba(98,201,239,.10);border:1px solid rgba(98,201,239,.18);color:var(--cyan);font-size:17px}
+    .status-copy{min-width:0;flex:1}
+    .status-overline{display:block;color:#87a9b7;font-size:8px;font-weight:850;letter-spacing:1px;margin-bottom:3px}
+    .status-title{font-size:11px;font-weight:800;line-height:1.35}
+    .detail{font-size:9px;color:var(--muted);line-height:1.5;margin:5px 0 0;overflow-wrap:anywhere}
+    .percent{font:800 11px ui-monospace,monospace;color:var(--mint);white-space:nowrap}
+    .track{height:6px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.08);margin-top:12px}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,#8c8aff,var(--cyan),var(--mint));border-radius:20px;transition:width .25s ease}
+    .model-select{width:100%;margin-top:11px;background:#0c1b28;color:var(--text);border:1px solid rgba(169,208,220,.17);border-radius:13px;padding:12px;font-size:11px;outline:none}
+    .model-select:focus,.field:focus{border-color:rgba(103,233,196,.65);box-shadow:0 0 0 3px rgba(103,233,196,.08)}
+    .model-description{font-size:9px;color:var(--muted);line-height:1.5;margin:8px 1px 0}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+    .action-btn{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:58px;text-align:left;padding:11px 12px;border:1px solid rgba(165,205,218,.13);border-radius:14px;color:var(--text);background:rgba(255,255,255,.035);font-size:10px}
+    .action-btn.primary{border-color:rgba(103,233,196,.31);background:linear-gradient(135deg,rgba(103,233,196,.12),rgba(103,233,196,.045))}
+    .action-btn.secondary{border-color:rgba(98,201,239,.25);background:rgba(98,201,239,.06)}
+    .action-btn b{display:block;font-size:10px;font-weight:850}
+    .action-btn small{display:block;color:#91aab5;font-size:8px;font-weight:500;line-height:1.35}
+    .action-btn:not(:disabled):hover{border-color:rgba(103,233,196,.46);background:rgba(103,233,196,.09)}
+    .fine{color:#829ca8;font-size:8px;line-height:1.5;margin:9px 2px 2px;overflow-wrap:anywhere}
+    .notice{display:flex;gap:9px;align-items:flex-start;border:1px solid rgba(255,204,120,.18);background:rgba(255,204,120,.055);color:#cdbb9e;padding:11px 12px;border-radius:15px;font-size:9px;line-height:1.5;margin:0 0 10px}
+    .notice:before{content:"i";width:17px;height:17px;display:grid;place-items:center;flex:0 0 17px;border-radius:50%;font-size:10px;font-weight:900;color:var(--amber);border:1px solid rgba(255,204,120,.4)}
+    .ram-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:8px;font-weight:850;letter-spacing:.55px;color:#9db4bf}
+    .ram-top strong{color:var(--mint);font:800 10px ui-monospace,monospace}
+    .ram-track{height:5px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}
+    .ram-fill{height:100%;width:0;background:var(--mint);border-radius:20px}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+    .metric{padding:8px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(165,205,218,.07)}
+    .metric span{display:block;color:var(--muted);font-size:8px;margin-bottom:4px}
+    .metric strong{display:block;font-size:9px;overflow-wrap:anywhere}
+    .device-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:9px;color:var(--muted);margin-top:10px!important}
+    .device-grid strong{color:var(--text);font-weight:650;overflow-wrap:anywhere}
+    .ua{grid-column:1/-1;line-height:1.4}
+    .chat{position:relative;z-index:1;flex:1;min-height:72px;overflow:auto;padding:18px 15px 20px;scroll-behavior:smooth;overscroll-behavior:contain}
+    .chat-welcome{text-align:center;max-width:330px;margin:3px auto 18px;padding:8px 10px 10px}
+    .welcome-mark{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 12px;border-radius:17px;background:linear-gradient(140deg,#6cf0c8,#66c9f3);color:#06211e;font-size:27px;font-weight:950;box-shadow:0 8px 30px rgba(85,224,189,.16)}
+    .welcome-eyebrow{font-size:8px;font-weight:850;letter-spacing:1.5px;color:#7ea6b4}
+    .chat-welcome h2{font-size:19px;letter-spacing:-.55px;margin:7px 0 5px}
+    .chat-welcome p{max-width:270px;margin:0 auto;color:var(--muted);font-size:10px;line-height:1.5}
+    .privacy-chip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 10px;border:1px solid rgba(103,233,196,.15);border-radius:30px;background:rgba(103,233,196,.045);color:#a8c9c7;font-size:8px}
+    .privacy-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(103,233,196,.8)}
+    .msg{max-width:89%;width:fit-content;margin:0 0 10px;padding:12px 14px;border-radius:17px;background:linear-gradient(145deg,#172b3a,#122331);border:1px solid rgba(170,212,224,.10);font-size:12px;line-height:1.58;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .msg.ai{border-top-left-radius:6px}
+    .msg.user{margin-left:auto;color:#06201d;background:linear-gradient(135deg,#77ebc9,#70cfee);border:0;font-weight:600;border-top-right-radius:6px}
+    .msg-label{font-size:8px;letter-spacing:.65px;color:var(--mint);font-weight:900;margin-bottom:5px}
+    .welcome{font-size:9px;color:#7f98a4;text-align:center;line-height:1.5;margin:12px 8px 0}
+    .composer{position:relative;z-index:2;flex-shrink:0;padding:9px 13px max(11px,env(safe-area-inset-bottom));background:rgba(7,16,25,.94);border-top:1px solid var(--line);backdrop-filter:blur(18px)}
+    .composer-note{display:flex;align-items:center;justify-content:center;gap:7px;color:#7f9aa6;font-size:8px;letter-spacing:.15px;margin:0 0 8px}
+    .thinking{display:none;align-items:center;gap:7px;color:var(--mint);font-size:9px;padding:0 7px 8px}
+    .thinking.on{display:flex}
+    .pulse{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse .8s infinite alternate}
+    @keyframes pulse{to{opacity:.3;transform:scale(.7)}}
+    .form{display:flex;gap:8px;align-items:center}
+    .field{flex:1;min-width:0;background:#102130;color:var(--text);border:1px solid rgba(165,205,218,.16);border-radius:15px;padding:13px 14px;font-size:12px;outline:0}
+    .send-btn{min-width:76px;border-radius:14px;background:linear-gradient(135deg,#73ebc7,#69c9ed);border:0;color:#06201d;padding:13px 15px;font-size:10px;font-weight:900;box-shadow:0 5px 17px rgba(103,233,196,.14)}
+    .send-btn:disabled{background:#223641;color:#7d929d;opacity:1;box-shadow:none}
+    .hidden{display:none!important}
+    @media(min-width:720px){
+      body{max-width:820px;margin:0 auto;border-inline:1px solid var(--line)}
+      .panels{max-height:47dvh;padding-inline:18px}
+      .chat{padding-inline:22px}
+      .intro-banner{min-height:150px;padding:21px 23px}
+      .intro-copy h2{font-size:27px}
+      .intro-orbit{width:94px;height:94px;flex-basis:94px}
+      .msg{max-width:78%}
+    }
+    @media(max-width:365px){
+      .top{padding-inline:10px}.brand{gap:8px}.logo{width:37px;height:37px}.brand h1{font-size:13px}
+      .small-btn{padding:8px 8px;font-size:9px}.header-actions{gap:5px}
+      .intro-banner{padding:15px 13px}.intro-orbit{width:66px;height:66px;flex-basis:66px}.intro-copy h2{font-size:20px}
+      .action-btn{padding:9px;min-height:55px}
+    }
+    @media(max-height:690px){
+      .panels{max-height:45dvh}.intro-banner{min-height:116px;padding-block:13px}
+      .intro-copy h2{font-size:20px;margin:7px 0 4px}.intro-orbit{width:68px;height:68px;flex-basis:68px}
+      .chat{padding-top:10px}.chat-welcome{margin-bottom:10px}
+    }
+
   </style>
 </head>
 <body>
   <header class="top">
-    <div class="brand"><div class="logo">S</div><div style="min-width:0"><h1>SamuGPT Local</h1><div class="sub"><span id="dot" class="dot"></span><span id="engine-label">Motor: sin preparar</span></div></div></div>
+    <div class="brand"><div class="logo">S</div><div style="min-width:0"><h1>SamuGPT <span>Local</span></h1><div class="sub"><span id="dot" class="dot"></span><span id="engine-label">Motor: sin preparar</span></div></div></div>
     <div class="header-actions"><button id="install-app" class="small-btn install-btn" type="button">Instalar app</button><button id="toggle" class="small-btn" type="button">Ocultar ajustes</button></div>
   </header>
 
   <section id="panels" class="panels">
-    <div class="panel">
-      <div class="status-row"><div id="status" class="status-title">SamuGPT Local está listo para configurarse</div><div id="percent" class="percent">0%</div></div>
+    <div class="intro-banner">
+      <div class="intro-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> IA PRIVADA · EN TU DISPOSITIVO</div>
+        <h2>Tu inteligencia.<br><em>Tu espacio.</em></h2>
+        <p>Prepara el motor, elige un modelo y conversa sin depender de una API en la nube.</p>
+      </div>
+      <div class="intro-orbit" aria-hidden="true"><span>S</span></div>
+    </div>
+
+    <div class="panel status-panel">
+      <div class="status-row">
+        <div class="status-icon" aria-hidden="true">◉</div>
+        <div class="status-copy">
+          <span class="status-overline">ESTADO DEL SISTEMA</span>
+          <div id="status" class="status-title">SamuGPT Local está listo para configurarse</div>
+          <p id="detail" class="detail">No se descargará ni cargará ningún modelo automáticamente. Tú controlas cada paso.</p>
+        </div>
+        <div id="percent" class="percent">0%</div>
+      </div>
       <div class="track"><div id="progress" class="bar"></div></div>
-      <p id="detail" class="detail">No se descargará ni cargará ningún modelo automáticamente. Tú controlas cada paso.</p>
     </div>
 
     <div class="panel">
-      <div class="panel-head"><strong style="font-size:11px">1 · PREPARAR EL MOTOR OFFLINE</strong></div>
-      <p class="detail">Descarga una sola vez los archivos locales de Wllama y WebAssembly. Después se guardan en la caché del navegador.</p>
-      <button id="btn-engine" class="action-btn primary" type="button" style="width:100%;margin-top:9px"><b>Preparar motor offline</b><small>Requiere internet solo durante esta preparación inicial.</small></button>
+      <div class="panel-head">
+        <div class="step-title"><span class="step-number">01</span><div class="step-copy"><small>PRIMER PASO</small><strong>Prepara el motor offline</strong></div></div>
+        <span class="section-tag">Una sola vez</span>
+      </div>
+      <p class="detail">Guarda Wllama y sus archivos WebAssembly en este dispositivo. Solo necesitarás internet durante la preparación inicial.</p>
+      <button id="btn-engine" class="action-btn primary" type="button" style="width:100%;margin-top:11px"><b>↧　Preparar motor offline</b><small>Descarga y guarda los componentes necesarios.</small></button>
       <p id="engine-cache-status" class="fine">Motor offline: todavía no preparado.</p>
     </div>
 
     <div class="panel">
-      <div class="panel-head"><strong style="font-size:11px">2 · ELEGIR Y DESCARGAR UN MODELO</strong></div>
+      <div class="panel-head">
+        <div class="step-title"><span class="step-number">02</span><div class="step-copy"><small>SEGUNDO PASO</small><strong>Elige tu modelo de IA</strong></div></div>
+        <span class="section-tag">A tu elección</span>
+      </div>
       <select id="model-select" class="model-select" aria-label="Elegir modelo">
         <option value="qwen25">Qwen2.5 0.5B Instruct · Q4_K_M · 491 MB</option>
         <option value="qwen3">Qwen3 0.6B · Q4_K_M · 484 MB</option>
@@ -50,47 +197,56 @@
       </select>
       <p id="model-description" class="model-description">Primera recomendación para español y tareas sencillas. El tamaño del archivo es aproximado.</p>
       <div class="actions">
-        <button id="btn-download" class="action-btn primary" type="button"><b>Descargar modelo elegido</b><small>Solo empieza cuando pulses aquí.</small></button>
-        <button id="btn-load" class="action-btn secondary" type="button"><b>Cargar modelo guardado</b><small>Usa una copia que ya esté en el teléfono.</small></button>
-        <button id="btn-delete" class="action-btn" type="button"><b>Eliminar modelo guardado</b><small>Libera el espacio de ese modelo.</small></button>
-        <button id="btn-import" class="action-btn" type="button"><b>Importar GGUF del teléfono</b><small>Selecciona un archivo .gguf local.</small></button>
+        <button id="btn-download" class="action-btn primary" type="button"><b>↓　Descargar modelo</b><small>Descarga manual al almacenamiento del navegador.</small></button>
+        <button id="btn-load" class="action-btn secondary" type="button"><b>▶　Cargar modelo</b><small>Inicia un modelo ya guardado.</small></button>
+        <button id="btn-delete" class="action-btn" type="button"><b>⌫　Eliminar modelo</b><small>Libera el espacio de la copia elegida.</small></button>
+        <button id="btn-import" class="action-btn" type="button"><b>＋　Importar archivo GGUF</b><small>Selecciona un modelo desde Archivos.</small></button>
         <input id="file-gguf" class="hidden" type="file" accept=".gguf,application/octet-stream">
       </div>
       <p id="saved-status" class="fine">Modelos guardados: comprobando almacenamiento...</p>
     </div>
 
-    <p class="notice">Configuración para teléfonos modestos: contexto reducido y una sola hebra de CPU. Los modelos pequeños también pueden ser lentos o quedarse sin memoria en algunos teléfonos de 4 GB. Descarga solo el modelo que quieras probar.</p>
+    <p class="notice">En teléfonos con 4 GB de RAM, los modelos pequeños pueden tardar o quedarse sin memoria. El contexto y los hilos están limitados para reducir el consumo, pero el resultado depende del dispositivo.</p>
 
     <div class="panel">
-      <div class="ram-top"><span>MONITOR DE MEMORIA · DISPONIBILIDAD DEL NAVEGADOR</span><strong id="ram-used">Calculando...</strong></div>
+      <div class="panel-head"><div class="step-title"><span class="step-number">⌁</span><div class="step-copy"><small>RECURSOS</small><strong>Memoria del navegador</strong></div></div></div>
+      <div class="ram-top" style="margin-top:11px"><span>USO DEL HEAP JAVASCRIPT</span><strong id="ram-used">Calculando...</strong></div>
       <div class="ram-track"><div id="ram-fill" class="ram-fill"></div></div>
       <div class="metrics">
         <div class="metric"><span>Límite heap JS</span><strong id="ram-limit">No disponible</strong></div>
         <div class="metric"><span>RAM del dispositivo</span><strong id="ram-device">No disponible</strong></div>
         <div class="metric"><span>Núcleos</span><strong id="cpu">No disponible</strong></div>
       </div>
-      <p class="fine">El heap JavaScript no mide toda la memoria de WebAssembly ni la RAM completa del sistema.</p>
+      <p class="fine">El heap JavaScript no mide toda la memoria usada por WebAssembly ni la RAM completa del sistema.</p>
     </div>
 
     <div class="panel">
-      <div class="panel-head"><strong style="font-size:11px">INFORMACIÓN DEL DISPOSITIVO</strong></div>
-      <div class="device-grid" style="margin-top:9px">
+      <div class="panel-head"><div class="step-title"><span class="step-number">⌂</span><div class="step-copy"><small>DISPOSITIVO</small><strong>Información técnica</strong></div></div></div>
+      <div class="device-grid">
         <div>Sistema: <strong id="os">Detectando...</strong></div>
         <div>Modelo: <strong id="device-model">Detectando...</strong></div>
         <div class="ua">User-Agent: <strong id="ua">Detectando...</strong></div>
       </div>
     </div>
-    <p class="fine">Para el modo completamente offline, prepara el motor y descarga o importa un modelo mientras tengas internet. Después podrás activar modo avión, cerrar la app y volver a abrirla. Los datos permanecen en el almacenamiento del navegador, sujeto a las políticas de espacio y conservación de Android/Chrome.</p>
+    <p class="fine">Cuando termines la preparación y la descarga del modelo, podrás activar el modo avión y volver a abrir SamuGPT. El almacenamiento depende de las políticas de Android y Chrome; borrar los datos del navegador puede eliminarlo.</p>
   </section>
 
   <main id="chat" class="chat" aria-live="polite">
-    <div class="msg ai"><div class="msg-label">SAMUGPT LOCAL</div>Hola. Primero prepara el motor offline y descarga o importa un modelo. No se iniciará ninguna descarga por sí sola.</div>
-    <p class="welcome">Las respuestas se generan en tu dispositivo. No se utiliza una API de IA.</p>
+    <div class="chat-welcome">
+      <div class="welcome-mark">S</div>
+      <div class="welcome-eyebrow">TU ASISTENTE LOCAL</div>
+      <h2>Hola, soy SamuGPT</h2>
+      <p>Estoy listo para ayudarte. Carga un modelo local y comenzamos la conversación.</p>
+      <div class="privacy-chip"><span class="privacy-dot"></span> Tus mensajes se procesan en este dispositivo</div>
+    </div>
+    <div class="msg ai"><div class="msg-label">SAMUGPT LOCAL</div>Primero prepara el motor offline y descarga o importa un modelo. No se iniciará ninguna descarga por sí sola.</div>
+    <p class="welcome">Sin API de IA en la nube. El modelo se ejecuta localmente.</p>
   </main>
 
   <footer class="composer">
+    <div class="composer-note"><span class="privacy-dot"></span><span>Conversación local · Sin envío a una API externa</span></div>
     <div id="thinking" class="thinking"><span class="pulse"></span><span>Pensando...</span></div>
-    <form id="form" class="form"><input id="prompt" class="field" type="text" autocomplete="off" enterkeyhint="send" placeholder="Primero carga un modelo..." disabled><button id="send" class="send-btn" type="submit" disabled>Enviar</button></form>
+    <form id="form" class="form"><input id="prompt" class="field" type="text" autocomplete="off" enterkeyhint="send" placeholder="Carga un modelo para comenzar..." disabled><button id="send" class="send-btn" type="submit" disabled>Enviar ↗</button></form>
   </footer>
 
   <script type="module">
@@ -162,6 +318,7 @@
       const ready = !!activeEngine && !busy && !generating;
       ui.prompt.disabled = !ready;
       ui.send.disabled = !ready;
+      ui.prompt.placeholder = ready ? "Escribe a SamuGPT..." : "Carga un modelo para comenzar...";
       ui.engine.disabled = busy || generating;
       ui.download.disabled = busy || generating;
       ui.load.disabled = busy || generating;

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "SamuGPT Local",
   "short_name": "SamuGPT",
-  "description": "Asistente de IA local que funciona sin conexión después de preparar el motor y un modelo.",
+  "description": "Tu asistente de IA local. Ejecuta modelos GGUF directamente en tu dispositivo.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
