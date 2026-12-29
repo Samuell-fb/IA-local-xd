@@ -31,6 +31,15 @@
 - [ ] No tratar Inferno como compatible: declara Android 13+ y 6 GB de RAM mínimo.
 - [ ] Si se prueba FastSD CPU, medir memoria pico y estabilidad en Snapdragon 662; su benchmark publicado no es de este teléfono.
 
+## Preparación completa sin conexión
+- [ ] Con internet, abrir la nueva versión y esperar a que el Service Worker v8 controle la página.
+- [ ] Pulsar **Preparar SamuGPT para modo avión** y comprobar que interfaz, Wllama y WASM están guardados.
+- [ ] Descargar manualmente o importar un GGUF y confirmar que aparece en modelos guardados.
+- [ ] Cargar el GGUF y generar una respuesta.
+- [ ] Cerrar la PWA, activar modo avión y abrirla desde su icono.
+- [ ] Cargar manualmente el GGUF guardado y comprobar otra respuesta sin conexión.
+- [ ] Confirmar que la app informa si falta la interfaz, el motor o un modelo local.
+
 ## Modo offline
 - [ ] Preparar el motor y descargar manualmente un GGUF.
 - [ ] Cargarlo y generar una respuesta.
