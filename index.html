@@ -452,6 +452,8 @@
     let swRegistration = null;
     let enginePrepared = false;
     let deferredInstallPrompt = null;
+    const ATTACHMENT_DB_NAME = "samugpt-attachments-v1";
+    let attachmentDbPromise = null;
     const systemPrompt = {
       role:"system",
       content:"Eres SamuGPT Local, un asistente útil, responsable y preciso. Responde en español claro y natural. No inventes datos; reconoce cuando no sepas algo. Sé breve cuando la pregunta sea sencilla."
@@ -842,12 +844,81 @@
       renderMemoryPreview();
     }
 
+    function openAttachmentDatabase() {
+      if (!("indexedDB" in window)) return Promise.reject(new Error("IndexedDB no está disponible en este navegador."));
+      if (attachmentDbPromise) return attachmentDbPromise;
+      attachmentDbPromise = new Promise((resolve, reject) => {
+        const request = indexedDB.open(ATTACHMENT_DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains("files")) db.createObjectStore("files");
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("No se pudo abrir el almacenamiento de adjuntos."));
+        request.onblocked = () => reject(new Error("El almacenamiento de adjuntos está ocupado por otra pestaña."));
+      }).catch(error => { attachmentDbPromise = null; throw error; });
+      return attachmentDbPromise;
+    }
+
+    function attachmentStorageKey() {
+      return "att-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+    }
+
+    async function saveAttachmentToDevice(item) {
+      if (!item || !(item.file instanceof Blob)) return item;
+      if (item.storageId) return item;
+      const db = await openAttachmentDatabase();
+      const storageId = attachmentStorageKey();
+      const record = {
+        blob:item.file,
+        name:item.name || item.file.name || "Archivo adjunto",
+        type:item.type || item.file.type || "application/octet-stream",
+        size:Number(item.size || item.file.size || 0),
+        savedAt:Date.now()
+      };
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readwrite");
+        tx.objectStore("files").put(record, storageId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error("No se pudo guardar el archivo adjunto."));
+        tx.onabort = () => reject(tx.error || new Error("Se canceló el guardado del archivo adjunto."));
+      });
+      item.storageId = storageId;
+      return item;
+    }
+
+    async function readAttachmentFromDevice(storageId) {
+      if (!storageId) return null;
+      const db = await openAttachmentDatabase();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction("files", "readonly");
+        const request = tx.objectStore("files").get(storageId);
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error || new Error("No se pudo recuperar el archivo adjunto."));
+      });
+    }
+
+    async function clearStoredAttachments() {
+      if (!("indexedDB" in window)) return;
+      try {
+        const db = await openAttachmentDatabase();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction("files", "readwrite");
+          tx.objectStore("files").clear();
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error || new Error("No se pudieron borrar los archivos adjuntos."));
+          tx.onabort = () => reject(tx.error || new Error("Se canceló el borrado de adjuntos."));
+        });
+      } catch (error) { console.warn("No se pudieron borrar los adjuntos guardados:", error); }
+    }
+
     function attachmentMetadata(item) {
       const file = item.file || null;
       return {
         name: item.name || (file && file.name) || "Archivo adjunto",
         type: item.type || (file && file.type) || "application/octet-stream",
-        size: Number(item.size || (file && file.size) || 0)
+        size: Number(item.size || (file && file.size) || 0),
+        storageId: item.storageId || null
       };
     }
 
@@ -855,34 +926,67 @@
       const meta = attachmentMetadata(item);
       const wrap = document.createElement("div");
       wrap.className = "message-attachment";
-      const url = item.url || (item.file instanceof Blob ? URL.createObjectURL(item.file) : "");
-      if (meta.type.startsWith("image/") && url) {
-        const image = document.createElement("img");
-        image.src = url;
-        image.alt = meta.name;
-        image.loading = "lazy";
-        wrap.appendChild(image);
-      } else if (meta.type.startsWith("video/") && url) {
-        const video = document.createElement("video");
-        video.src = url;
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        wrap.appendChild(video);
+      const copy = document.createElement("div");
+      copy.className = "doc-copy";
+      const name = document.createElement("strong");
+      name.textContent = meta.name;
+      const size = document.createElement("small");
+      size.textContent = fileSizeLabel(meta.size) + (meta.storageId ? " · guardado en este dispositivo" : " · solo esta sesión");
+      copy.append(name, size);
+      const isImage = meta.type.startsWith("image/");
+      const isVideo = meta.type.startsWith("video/");
+      let mediaNode = null;
+      if (isImage) {
+        mediaNode = document.createElement("img");
+        mediaNode.alt = meta.name;
+        mediaNode.loading = "lazy";
+      } else if (isVideo) {
+        mediaNode = document.createElement("video");
+        mediaNode.controls = true;
+        mediaNode.playsInline = true;
+        mediaNode.preload = "metadata";
       } else {
         const icon = document.createElement("div");
         icon.className = "doc-icon";
         icon.textContent = meta.type === "application/pdf" || /\.pdf$/i.test(meta.name) ? "PDF" : "▤";
         wrap.appendChild(icon);
       }
-      const copy = document.createElement("div");
-      copy.className = "doc-copy";
-      const name = document.createElement("strong");
-      name.textContent = meta.name;
-      const size = document.createElement("small");
-      size.textContent = fileSizeLabel(meta.size) + (url ? "" : " · vista previa no guardada");
-      copy.append(name, size);
+      const setMediaSource = blob => {
+        if (!blob || !mediaNode) return false;
+        const objectUrl = URL.createObjectURL(blob);
+        mediaNode.src = objectUrl;
+        wrap.insertBefore(mediaNode, copy);
+        size.textContent = fileSizeLabel(meta.size) + " · guardado en este dispositivo";
+        return true;
+      };
+      const existingUrl = item.url || (item.file instanceof Blob ? URL.createObjectURL(item.file) : "");
+      if (mediaNode && existingUrl) {
+        mediaNode.src = existingUrl;
+        wrap.appendChild(mediaNode);
+      } else if (mediaNode && meta.storageId) {
+        size.textContent = fileSizeLabel(meta.size) + " · restaurando vista previa…";
+        readAttachmentFromDevice(meta.storageId).then(record => {
+          if (!record || !record.blob) throw new Error("El archivo ya no está en el almacenamiento local.");
+          setMediaSource(record.blob);
+        }).catch(error => {
+          size.textContent = fileSizeLabel(meta.size) + " · vista previa no disponible";
+          console.warn("No se pudo restaurar la vista previa:", error);
+        });
+      } else if (mediaNode) {
+        size.textContent = fileSizeLabel(meta.size) + " · vista previa no guardada";
+      }
       wrap.appendChild(copy);
+      if (!mediaNode && meta.storageId) {
+        readAttachmentFromDevice(meta.storageId).then(record => {
+          if (!record || !record.blob) return;
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(record.blob);
+          link.download = meta.name;
+          link.textContent = "Abrir o descargar";
+          link.style.cssText = "display:inline-block;margin-top:6px;color:#a4e878;font-size:9px;text-decoration:none";
+          copy.appendChild(link);
+        }).catch(() => {});
+      }
       target.appendChild(wrap);
     }
 
@@ -1134,6 +1238,7 @@
       memorySummary = "";
       history = [];
       conversationLog = [];
+      await clearStoredAttachments();
       persistState();
       ui.chat.innerHTML = '<div class="chat-welcome"><div class="welcome-mark"><img src="./samugpt-logo.webp" alt=""></div><div class="welcome-eyebrow">TU ASISTENTE LOCAL</div><h2>Hola, soy SamuGPT</h2><p>La memoria está vacía. Puedes comenzar una conversación nueva.</p><div class="privacy-chip"><span class="privacy-dot"></span> Tus mensajes se procesan en este dispositivo</div></div>';
       chatStarted = false;
@@ -1277,7 +1382,18 @@
       generating = true;
       ui.thinking.classList.add("on");
       updateControls();
+      let attachmentSaveWarning = "";
+      try {
+        await Promise.all(messageAttachments.map(async item => {
+          if (!item.file) return;
+          try { await saveAttachmentToDevice(item); }
+          catch (error) {
+            attachmentSaveWarning = "Algunos adjuntos solo quedarán visibles durante esta sesión porque no se pudieron guardar permanentemente: " + (error.message || error);
+          }
+        }));
+      } catch (_) {}
       addMessage("user", question || "Archivos adjuntos", messageAttachments);
+      if (attachmentSaveWarning) console.warn(attachmentSaveWarning);
       const answerNode = addMessage("assistant", "Preparando los archivos adjuntos...");
       const ramBefore = currentHeapMB();
       try {
@@ -1313,6 +1429,12 @@
         updateControls();
         ui.chat.scrollTop = ui.chat.scrollHeight;
         if (activeEngine) ui.prompt.focus();
+        if (attachmentSaveWarning && answerNode) {
+          const hint = document.createElement("div");
+          hint.className = "response-ram";
+          hint.textContent = attachmentSaveWarning;
+          answerNode.parentElement.insertAdjacentElement("afterend", hint);
+        }
       }
     });
 
