@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08131d">
+  <meta name="theme-color" content="#102015">
   <meta name="application-name" content="SamuGPT Local">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="SamuGPT Local: asistente de IA GGUF completamente local y preparado para funcionar sin conexión.">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./samugpt-logo.webp" type="image/webp">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./samugpt-logo.webp">
   <title>SamuGPT Local · Offline</title>
   <style>
 
@@ -221,11 +221,74 @@
     @media(max-width:390px){.form{grid-template-columns:34px minmax(0,1fr) auto 58px;gap:5px}.attach-btn{width:34px}.model-picker{max-width:88px;padding:0 6px;font-size:8px}.send-btn{font-size:9px;padding-inline:5px}.choice-grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
+  
+    /* Identidad visual oficial: verde, lima, naranja y blanco */
+    :root{
+      color-scheme:dark;
+      --bg:#0d140e;--surface:#151f16;--surface-2:#1d2a1c;--line:rgba(190,224,160,.16);
+      --text:#f5f8ef;--muted:#a4af9d;--mint:#79df48;--cyan:#ff961f;--amber:#ffc45b;--red:#ff7d72;
+      --radius:22px;--shadow:0 18px 52px rgba(0,0,0,.30)
+    }
+    body{background:radial-gradient(ellipse at 0% 0%,rgba(28,173,81,.24),transparent 37%),radial-gradient(ellipse at 100% 35%,rgba(255,126,15,.15),transparent 33%),linear-gradient(155deg,#101a11,#090f0a 76%)}
+    body:before{opacity:.10;background-image:linear-gradient(rgba(203,226,182,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(203,226,182,.055) 1px,transparent 1px)}
+    .top{background:rgba(10,18,11,.89);border-bottom-color:rgba(190,224,160,.16)}
+    .logo{overflow:hidden;width:44px;height:44px;border-radius:15px;padding:2px;background:#fff;border:1px solid rgba(255,255,255,.75);box-shadow:0 5px 24px rgba(93,211,72,.17);flex-shrink:0}
+    .logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px}
+    .brand h1 span{background:linear-gradient(90deg,#7fe34b,#ff9b22);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .install-btn{border-color:rgba(121,223,72,.4);color:#a1ef70;background:rgba(55,159,62,.12)}
+    .intro-banner{border-color:rgba(121,223,72,.24);background:linear-gradient(115deg,rgba(18,65,36,.96),rgba(21,42,24,.97) 55%,rgba(83,42,13,.94))}
+    .intro-banner:before{background:rgba(255,139,24,.16)}
+    .intro-banner:after{border-color:rgba(255,154,31,.25);box-shadow:0 0 0 18px rgba(121,223,72,.035),0 0 0 36px rgba(255,146,28,.025)}
+    .eyebrow{color:#b7f39c}
+    .eyebrow-dot,.privacy-dot{background:var(--mint);box-shadow:0 0 12px rgba(121,223,72,.8)}
+    .intro-copy h2 em{color:#9bec65}
+    .intro-copy p{color:#d0ddc9}
+    .intro-orbit{width:88px;height:88px;flex:0 0 88px;border-radius:23px;border:1px solid rgba(255,255,255,.72);background:linear-gradient(145deg,#fff,#f7f8f0);box-shadow:0 0 35px rgba(121,223,72,.16),0 10px 25px rgba(0,0,0,.22);padding:2px}
+    .intro-orbit:before{inset:5px;border-color:rgba(25,164,78,.27);border-radius:19px}
+    .intro-orbit:after{inset:-8px;border-color:rgba(255,150,31,.52);border-radius:29px}
+    .intro-orbit img{display:block;width:100%;height:100%;object-fit:contain;border-radius:19px}
+    .panel{background:linear-gradient(145deg,rgba(23,39,24,.97),rgba(14,26,15,.99));border-color:rgba(190,224,160,.14)}
+    .status-panel{background:linear-gradient(115deg,rgba(21,54,31,.98),rgba(25,35,20,.98))}
+    .step-number{background:rgba(121,223,72,.12);border-color:rgba(121,223,72,.24);color:#9bec65}
+    .step-copy small{color:#a6c89a}
+    .section-tag{color:#c3e7b0;border-color:rgba(121,223,72,.22);background:rgba(121,223,72,.07)}
+    .status-icon{background:rgba(255,150,31,.12);border-color:rgba(255,150,31,.23);color:#ffad43}
+    .percent,.ram-top strong{color:#9bec65}
+    .bar{background:linear-gradient(90deg,#16a85b,#83df48,#ff971b)}
+    .model-select{background:#101d12;border-color:rgba(190,224,160,.2)}
+    .action-btn{border-color:rgba(190,224,160,.14);background:rgba(255,255,255,.035)}
+    .action-btn.primary{border-color:rgba(121,223,72,.34);background:linear-gradient(120deg,rgba(19,157,75,.18),rgba(121,223,72,.10))}
+    .action-btn.secondary{border-color:rgba(255,150,31,.28);background:rgba(255,150,31,.075)}
+    .action-btn:not(:disabled):hover{border-color:rgba(255,150,31,.5);background:rgba(255,150,31,.09)}
+    .msg.ai{border-left:2px solid rgba(255,150,31,.78)}
+    .msg.user{color:#09210d;background:linear-gradient(120deg,#93eb54,#4fc66d 58%,#ffb13b);border:0}
+    .msg-label{color:#a3ed70}
+    .welcome-mark{width:62px;height:62px;border-radius:20px;padding:2px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 30px rgba(73,192,70,.18)}
+    .welcome-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:17px}
+    .privacy-chip{border-color:rgba(121,223,72,.2);background:linear-gradient(100deg,rgba(121,223,72,.07),rgba(255,150,31,.055));color:#cee3c2}
+    .send-btn{background:linear-gradient(110deg,#159d50,#85df49 55%,#ff9a24);color:#10210e;box-shadow:0 5px 18px rgba(111,205,66,.19)}
+    .send-btn:disabled{background:#30402d;color:#91a18a}
+    .model-picker{border-color:rgba(121,223,72,.28);background:linear-gradient(110deg,rgba(27,153,76,.14),rgba(255,150,31,.10));color:#b3ef83}
+    .chat-head{background:rgba(10,18,11,.94);border-bottom-color:rgba(190,224,160,.16)}
+    .chat-head-copy small{color:#a2d58e}
+    .head-icon-btn{border-color:rgba(190,224,160,.17);background:rgba(255,255,255,.045)}
+    .modal-sheet{background:linear-gradient(150deg,#1b2b1d,#111a12);border-color:rgba(190,224,160,.19)}
+    .choice-card{border-color:rgba(121,223,72,.22);background:linear-gradient(135deg,rgba(26,151,74,.10),rgba(255,150,31,.055))}
+    .choice-icon{color:#9bec65}
+    .model-option button{border-color:rgba(121,223,72,.29);background:rgba(121,223,72,.10);color:#a7ec79}
+    .model-badge{color:#a6ec7b}
+    .response-ram{color:#94aa8e}
+    .notice{border-color:rgba(255,178,76,.22);background:rgba(255,150,31,.055);color:#ddc9a8}
+    .notice:before{color:#ffb14a;border-color:rgba(255,178,76,.48)}
+    .fine{color:#94a18b}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff9c2c;outline-offset:2px}
+    @media(max-width:365px){.logo{width:40px;height:40px}.intro-orbit{width:73px;height:73px;flex-basis:73px}}
+
   </style>
 </head>
 <body>
   <header class="top">
-    <div class="brand"><div class="logo">S</div><div style="min-width:0"><h1>SamuGPT <span>Local</span></h1><div class="sub"><span id="dot" class="dot"></span><span id="engine-label">Motor: sin preparar</span></div></div></div>
+    <div class="brand"><div class="logo"><img src="./samugpt-logo.webp" alt="Emblema de SamuGPT"></div><div style="min-width:0"><h1>SamuGPT <span>Local</span></h1><div class="sub"><span id="dot" class="dot"></span><span id="engine-label">Motor: sin preparar</span></div></div></div>
     <div class="header-actions"><button id="open-chat-home" class="small-btn" type="button">Abrir chat</button><button id="install-app" class="small-btn install-btn" type="button">Instalar app</button><button id="toggle" class="small-btn" type="button">Ajustes</button></div>
   </header>
 
@@ -236,7 +299,7 @@
         <h2>Tu inteligencia.<br><em>Tu espacio.</em></h2>
         <p>Prepara el motor, elige un modelo y conversa sin depender de una API en la nube.</p>
       </div>
-      <div class="intro-orbit" aria-hidden="true"><span>S</span></div>
+      <div class="intro-orbit" aria-hidden="true"><img src="./samugpt-logo.webp" alt=""></div>
     </div>
 
     <div class="panel status-panel">
@@ -310,7 +373,7 @@
 
   <main id="chat-screen" class="chat-screen" aria-hidden="true"><header class="chat-head"><div class="chat-head-copy"><small>MODELO ACTIVO</small><strong id="chat-model-title">Sin modelo cargado</strong></div><button id="memory-view" class="head-icon-btn" type="button">🧠 Memoria</button><button id="back-home" class="head-icon-btn" type="button">Cerrar ✕</button></header><section id="chat" class="chat" aria-live="polite">
     <div class="chat-welcome">
-      <div class="welcome-mark">S</div>
+      <div class="welcome-mark"><img src="./samugpt-logo.webp" alt=""></div>
       <div class="welcome-eyebrow">TU ASISTENTE LOCAL</div>
       <h2>Hola, soy SamuGPT</h2>
       <p>Estoy listo para ayudarte. Carga un modelo local y comenzamos la conversación.</p>
@@ -1072,7 +1135,7 @@
       history = [];
       conversationLog = [];
       persistState();
-      ui.chat.innerHTML = '<div class="chat-welcome"><div class="welcome-mark">S</div><div class="welcome-eyebrow">TU ASISTENTE LOCAL</div><h2>Hola, soy SamuGPT</h2><p>La memoria está vacía. Puedes comenzar una conversación nueva.</p><div class="privacy-chip"><span class="privacy-dot"></span> Tus mensajes se procesan en este dispositivo</div></div>';
+      ui.chat.innerHTML = '<div class="chat-welcome"><div class="welcome-mark"><img src="./samugpt-logo.webp" alt=""></div><div class="welcome-eyebrow">TU ASISTENTE LOCAL</div><h2>Hola, soy SamuGPT</h2><p>La memoria está vacía. Puedes comenzar una conversación nueva.</p><div class="privacy-chip"><span class="privacy-dot"></span> Tus mensajes se procesan en este dispositivo</div></div>';
       chatStarted = false;
       closeMemoryModal();
     }
