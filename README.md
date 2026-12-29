@@ -36,6 +36,10 @@ No se descarga ni carga un modelo automáticamente. El Service Worker usa la cac
 
 La memoria se almacena en el dispositivo con localStorage. No se sincroniza entre dispositivos ni se envía a un servidor.
 
+## Adjuntos persistentes
+
+Los archivos enviados se guardan en IndexedDB del sitio cuando el navegador lo permite. Así, las vistas previas de imágenes y videos pueden restaurarse al reabrir el chat, y los documentos guardados ofrecen un enlace para abrirlos o descargarlos. Si Android/Chrome elimina los datos del sitio o se agota el almacenamiento, los adjuntos pueden desaparecer. El botón de borrar memoria e historial también elimina los adjuntos guardados.
+
 ## Archivos adjuntos
 
 - Imágenes: vista previa dentro de la conversación.
