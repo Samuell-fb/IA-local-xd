@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08131d">
+  <meta name="description" content="Asistente local Qwen con WebLLM y Wllama.">
+  <title>SamuGPT Local · Qwen</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07111a;--panel:#101f2b;--panel2:#142938;--line:#28404e;--text:#edf7fb;--muted:#9bb0bb;--mint:#55e0bd;--cyan:#56c9f2;--red:#ff7777;--amber:#ffc66d;--radius:18px}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 0 0,#153343 0,transparent 42%),linear-gradient(155deg,#08131d,#050b12)}
+    button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.42;cursor:not-allowed}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;background:#07131de8;border-bottom:1px solid var(--line);flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#06201d;font-weight:900;background:linear-gradient(135deg,var(--mint),var(--cyan));flex-shrink:0}.brand h1{font-size:14px;margin:0 0 3px}.sub{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}.dot.ready{background:var(--mint)}.dot.error{background:var(--red)}.small-btn,.load-btn,.send-btn{border:1px solid var(--line);border-radius:13px;color:var(--text);background:#ffffff0b;padding:9px 11px;font-size:11px;font-weight:700}.small-btn{white-space:nowrap}.panels{padding:10px 12px 3px;overflow:auto;max-height:48dvh;flex-shrink:0}.panels.hide{display:none}.panel{background:linear-gradient(145deg,#142938ee,#0c1b26ee);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:9px}.status-row,.panel-head{display:flex;justify-content:space-between;gap:9px;align-items:center}.status-title{font-size:12px;font-weight:800;line-height:1.35}.percent{font:700 11px ui-monospace,monospace;color:var(--cyan);white-space:nowrap}.track{height:7px;border-radius:20px;overflow:hidden;background:#ffffff16;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8d84ff,var(--cyan),var(--mint));transition:width .2s}.detail{font-size:10px;color:var(--muted);line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}.load-btn{min-height:58px;text-align:left;padding:10px 11px;background:#ffffff08}.load-btn.primary{border-color:#55e0bd55;background:#55e0bd0e}.load-btn.secondary{border-color:#56c9f255;background:#56c9f20e}.load-btn b{display:block;font-size:11px}.load-btn small{display:block;color:var(--muted);font-size:9px;font-weight:500;margin-top:4px;line-height:1.3}.fine{color:#90a7b2;font-size:9px;line-height:1.5;margin:5px 2px 9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.metric span{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}.metric strong{display:block;font-size:10px;overflow-wrap:anywhere}.ram-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;font-weight:750}.ram-top strong{color:var(--mint);font:700 10px ui-monospace,monospace}.ram-track{height:6px;border-radius:20px;background:#ffffff13;overflow:hidden;margin-top:8px}.ram-fill{height:100%;width:0;background:var(--mint)}.device-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:10px;color:var(--muted)}.device-grid strong{color:var(--text);font-weight:650;overflow-wrap:anywhere}.ua{grid-column:1/-1;line-height:1.35}.chat{flex:1;min-height:75px;overflow:auto;padding:14px 13px 18px;scroll-behavior:smooth}.msg{max-width:91%;width:fit-content;margin:0 0 10px;padding:11px 13px;border-radius:17px;background:#142735;border:1px solid #ffffff12;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{border-top-left-radius:5px}.msg.user{margin-left:auto;color:#05201d;background:linear-gradient(135deg,#5ce4bc,#46c4e9);border:0;font-weight:550;border-top-right-radius:5px}.msg-label{font-size:9px;letter-spacing:.3px;color:var(--mint);font-weight:850;margin-bottom:4px}.welcome{font-size:10px;color:var(--muted);text-align:center;line-height:1.45;margin:4px 8px 0}.composer{flex-shrink:0;padding:8px 11px max(10px,env(safe-area-inset-bottom));background:#07131df0;border-top:1px solid var(--line)}.thinking{display:none;align-items:center;gap:7px;color:var(--mint);font-size:10px;padding:0 7px 7px}.thinking.on{display:flex}.pulse{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse .8s infinite alternate}@keyframes pulse{to{opacity:.3;transform:scale(.7)}}.form{display:flex;gap:8px;align-items:center}.field{flex:1;min-width:0;background:#132633;color:var(--text);border:1px solid #ffffff1c;border-radius:14px;padding:13px 14px;font-size:13px;outline:0}.field:focus{border-color:#55e0bd99}.send-btn{min-width:74px;background:linear-gradient(135deg,var(--mint),var(--cyan));border:0;color:#06201d;padding:13px 15px}.send-btn:disabled{background:#223641;color:#7d929d;opacity:1}.hidden{display:none!important}.notice{border:1px solid #ffc66d55;background:#ffc66d0c;color:#d7c49e;padding:9px 10px;border-radius:12px;font-size:9px;line-height:1.45;margin:0 0 9px}.error-text{color:#ffb0b0}.ok-text{color:var(--mint)}@media(min-width:720px){body{max-width:760px;margin:0 auto;border-inline:1px solid var(--line)}.panels{max-height:390px}.msg{max-width:78%}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="logo">S</div><div style="min-width:0"><h1>SamuGPT Local</h1><div class="sub"><span id="dot" class="dot"></span><span id="engine-label">Motor: preparando...</span></div></div></div>
+    <button id="toggle" class="small-btn" type="button">Ocultar info</button>
+  </header>
+
+  <section id="panels" class="panels">
+    <div class="panel">
+      <div class="status-row"><div id="status" class="status-title">Preparando el motor local...</div><div id="percent" class="percent">0%</div></div>
+      <div class="track"><div id="progress" class="bar"></div></div>
+      <p id="detail" class="detail">Se comprobará primero si ya hay un modelo guardado. La primera descarga necesita internet.</p>
+    </div>
+
+    <div class="actions">
+      <button id="btn-mlc" class="load-btn secondary" type="button"><b>◈ Cargar MLC · WebLLM</b><small>Modelo oficial Qwen 1.5B · requiere WebGPU e internet la primera vez</small></button>
+      <button id="btn-gguf" class="load-btn primary" type="button"><b>⬡ Cargar GGUF local</b><small>Selecciona un archivo .gguf desde Descargas o Archivos</small></button>
+      <input id="file-gguf" class="hidden" type="file" accept=".gguf,application/octet-stream">
+    </div>
+    <p class="notice">Nota técnica: WebLLM carga modelos MLC desde sus artefactos publicados por URL. La selección de una carpeta MLC local no es compatible de forma fiable con un único HTML en Chrome Android. Para un archivo local, usa GGUF. El chat funciona sin conexión una vez que modelo y recursos del motor estén disponibles en caché.</p>
+
+    <div class="panel">
+      <div class="ram-top"><span>MONITOR DE MEMORIA · CADA 1 SEGUNDO</span><strong id="ram-used">Calculando...</strong></div>
+      <div class="ram-track"><div id="ram-fill" class="ram-fill"></div></div>
+      <div class="metrics">
+        <div class="metric"><span>Límite heap JS</span><strong id="ram-limit">No disponible</strong></div>
+        <div class="metric"><span>RAM del dispositivo</span><strong id="ram-device">No disponible</strong></div>
+        <div class="metric"><span>Núcleos</span><strong id="cpu">No disponible</strong></div>
+      </div>
+      <p class="fine">La memoria heap JS no mide toda la RAM usada por WebAssembly ni la GPU. Chrome puede ocultar estos datos.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><strong style="font-size:11px">INFORMACIÓN DEL DISPOSITIVO</strong></div>
+      <div class="device-grid" style="margin-top:9px">
+        <div>Sistema: <strong id="os">Detectando...</strong></div>
+        <div>Modelo: <strong id="device-model">Detectando...</strong></div>
+        <div class="ua">User-Agent: <strong id="ua">Detectando...</strong></div>
+      </div>
+    </div>
+    <p class="fine">El archivo del modelo se guarda en OPFS cuando el navegador lo permite. Abrir este HTML mediante file:// no garantiza persistencia ni que los módulos/WASM del CDN estén disponibles offline. Para uso offline fiable, la app y sus recursos deben servirse desde un origen HTTPS o localhost y almacenarse en caché.</p>
+  </section>
+
+  <main id="chat" class="chat" aria-live="polite">
+    <div class="msg ai"><div class="msg-label">SAMUGPT LOCAL · QWEN 1.5B</div>Hola. Estoy iniciando el modelo local. Puedes cargar un GGUF desde tu teléfono o usar el modelo MLC oficial si tu navegador tiene WebGPU.</div>
+    <p class="welcome">Las respuestas se generan en el dispositivo. El contenido de tus mensajes no se envía a una API de IA.</p>
+  </main>
+
+  <footer class="composer">
+    <div id="thinking" class="thinking"><span class="pulse"></span><span>Pensando...</span></div>
+    <form id="form" class="form"><input id="prompt" class="field" type="text" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu pregunta..." disabled><button id="send" class="send-btn" type="submit" disabled>Enviar</button></form>
+  </footer>
+
+  <script type="module">
+    const GGUF_URL = "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf";
+    const GGUF_NAME = "qwen2.5-1.5b-instruct-q4_k_m.gguf";
+    const MLC_MODEL_ID = "Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
+    const WLLAMA_VERSION = "4.1.0";
+    const WLLAMA_CDN = `https://cdn.jsdelivr.net/npm/@wllama/wllama@${WLLAMA_VERSION}`;
+    const WLLAMA_WASM_CDN = `${WLLAMA_CDN}/esm/wasm/wllama.wasm`;
+    const WLLAMA_CONFIG_PATHS = { default: WLLAMA_WASM_CDN };
+    const $ = (id) => document.getElementById(id);
+    const ui = {
+      dot:$('dot'), label:$('engine-label'), status:$('status'), detail:$('detail'), percent:$('percent'), progress:$('progress'),
+      panels:$('panels'), toggle:$('toggle'), btnMLC:$('btn-mlc'), btnGGUF:$('btn-gguf'), fileGGUF:$('file-gguf'),
+      chat:$('chat'), form:$('form'), prompt:$('prompt'), send:$('send'), thinking:$('thinking')
+    };
+
+    let activeEngine = null;
+    let activeType = null;
+    let WllamaClass = null;
+    let WllamaImportSource = '';
+    let workerProbePromise = null;
+    let wasmFeaturesPassed = false;
+    let workerDiagnosticsInstalled = false;
+    let webllm = null;
+    let busy = false;
+    let generating = false;
+    let history = [];
+    const systemPrompt = {
+      role:'system',
+      content:'Eres SamuGPT Local, un asistente útil, responsable, amable y preciso. Responde en español de forma clara. No inventes datos; reconoce cuando no sepas algo.'
+    };
+
+    function setStatus(title, detail='', progress=null, state='loading') {
+      ui.status.textContent = title;
+      if (detail) ui.detail.textContent = detail;
+      if (progress !== null && Number.isFinite(progress)) {
+        const pct = Math.max(0, Math.min(100, Math.round(progress * 100)));
+        ui.progress.style.width = pct + '%';
+        ui.percent.textContent = pct + '%';
+      }
+      ui.dot.className = 'dot' + (state === 'ready' ? ' ready' : state === 'error' ? ' error' : '');
+      ui.progress.style.background = state === 'error' ? 'var(--red)' : state === 'ready' ? 'var(--mint)' : 'linear-gradient(90deg,#8d84ff,var(--cyan),var(--mint))';
+      refreshControls();
+    }
+
+    function refreshControls() {
+      const ready = !!activeEngine && !busy && !generating;
+      ui.prompt.disabled = !ready;
+      ui.send.disabled = !ready;
+      ui.btnMLC.disabled = busy || generating;
+      ui.btnGGUF.disabled = busy || generating;
+    }
+
+    function setBusy(value) { busy = value; refreshControls(); }
+
+    function detectDevice() {
+      const ua = navigator.userAgent || '';
+      let os = 'Desconocido';
+      if (/Android/i.test(ua)) os = 'Android';
+      else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+      else if (/Windows/i.test(ua)) os = 'Windows';
+      else if (/Macintosh|Mac OS X/i.test(ua)) os = 'MacOS';
+      else if (/Linux/i.test(ua)) os = 'Linux';
+      let model = 'Chrome oculta el modelo exacto por privacidad';
+      const match = ua.match(/Android\s[\d.]+;\s*([^;)]+?)(?:\s+Build\/|[;)])/i);
+      if (match && match[1]) {
+        const candidate = match[1].trim();
+        if (candidate && candidate.toUpperCase() !== 'K' && !/^(wv|linux|arm|x86)/i.test(candidate)) model = candidate;
+      }
+      if (navigator.userAgentData?.model) model = navigator.userAgentData.model;
+      $('os').textContent = os;
+      $('device-model').textContent = model;
+      $('ua').textContent = ua.length > 145 ? ua.slice(0,142) + '...' : ua;
+    }
+
+    function startMemoryMonitor() {
+      const update = () => {
+        const mem = performance && performance.memory;
+        if (mem && Number.isFinite(mem.usedJSHeapSize) && Number.isFinite(mem.jsHeapSizeLimit)) {
+          const used = mem.usedJSHeapSize / 1048576;
+          const limit = mem.jsHeapSizeLimit / 1048576;
+          const pct = limit > 0 ? Math.min(100, used / limit * 100) : 0;
+          $('ram-used').textContent = used.toFixed(1) + ' MB';
+          $('ram-limit').textContent = limit.toFixed(0) + ' MB';
+          $('ram-fill').style.width = pct.toFixed(1) + '%';
+          $('ram-fill').style.background = pct > 80 ? 'var(--red)' : pct > 55 ? 'var(--amber)' : 'var(--mint)';
+        } else {
+          $('ram-used').textContent = 'No disponible en este navegador';
+          $('ram-limit').textContent = 'No disponible en este navegador';
+          $('ram-fill').style.width = '0%';
+        }
+      };
+      $('ram-device').textContent = Number.isFinite(navigator.deviceMemory) ? navigator.deviceMemory + ' GB aprox.' : 'No disponible en este navegador';
+      $('cpu').textContent = Number.isFinite(navigator.hardwareConcurrency) ? String(navigator.hardwareConcurrency) : 'No disponible en este navegador';
+      update();
+      window.setInterval(update, 1000);
+    }
+
+    function addMessage(role, text) {
+      const node = document.createElement('div');
+      node.className = 'msg ' + (role === 'user' ? 'user' : 'ai');
+      if (role !== 'user') {
+        const label = document.createElement('div');
+        label.className = 'msg-label';
+        label.textContent = activeType === 'mlc' ? 'QWEN LOCAL · WEBLLM' : 'QWEN LOCAL · GGUF';
+        node.appendChild(label);
+      }
+      const body = document.createElement('div');
+      body.textContent = text;
+      node.appendChild(body);
+      ui.chat.appendChild(node);
+      ui.chat.scrollTop = ui.chat.scrollHeight;
+      return body;
+    }
+
+    function verifyWasmFeatures() {
+      if (typeof WebAssembly === 'undefined' || typeof WebAssembly.validate !== 'function') {
+        throw new Error('Este navegador no tiene WebAssembly disponible. Wllama no puede ejecutar el modelo.');
+      }
+      // Pruebas de compatibilidad idénticas a los probes usados por Wllama 4.x.
+      const exceptions = new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,8,1,6,0,6,64,25,11,11]);
+      const simd = new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]);
+      if (!WebAssembly.validate(exceptions)) {
+        throw new Error('Tu versión de Chrome no admite WebAssembly Exception Handling, requisito de Wllama 4.x. Actualiza Chrome para Android.');
+      }
+      if (!WebAssembly.validate(simd)) {
+        throw new Error('Tu versión de Chrome no admite WebAssembly SIMD, requisito de Wllama 4.x. Actualiza Chrome para Android.');
+      }
+      wasmFeaturesPassed = true;
+    }
+
+    function installWorkerDiagnostics() {
+      if (workerDiagnosticsInstalled || !window.Worker) return;
+      const NativeWorker = window.Worker;
+      window.Worker = class WllamaDiagnosticWorker extends NativeWorker {
+        constructor(url, options) {
+          super(url, options);
+          this.addEventListener('error', event => {
+            window.__wllamaLastWorkerError = {
+              message: event?.message || '',
+              filename: event?.filename || '',
+              line: event?.lineno || 0,
+              column: event?.colno || 0,
+              stack: event?.error?.stack || '',
+              type: options?.type || 'classic',
+              url: String(url).slice(0, 180)
+            };
+          }, true);
+        }
+      };
+      workerDiagnosticsInstalled = true;
+    }
+
+    window.addEventListener('securitypolicyviolation', event => {
+      window.__wllamaCspViolation = {
+        directive: event?.violatedDirective || '',
+        blocked: event?.blockedURI || '',
+        source: event?.sourceFile || ''
+      };
+    }, true);
+
+    async function testModuleWorker() {
+      if (!('Worker' in window) || !('Blob' in window) || !URL.createObjectURL) {
+        throw new Error('Este navegador no ofrece Web Workers desde Blob, necesarios para ejecutar Wllama.');
+      }
+      return await new Promise((resolve, reject) => {
+        let worker = null;
+        let objectURL = '';
+        let finished = false;
+        const finish = (error) => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          try { worker?.terminate(); } catch (_) {}
+          if (objectURL) URL.revokeObjectURL(objectURL);
+          error ? reject(error) : resolve(true);
+        };
+        const timer = setTimeout(() => finish(new Error('El Web Worker de prueba no respondió en 5 segundos.')), 5000);
+        try {
+          const source = 'self.onmessage = function(e) { self.postMessage(e.data === "ping" ? "pong" : "ok"); };';
+          objectURL = URL.createObjectURL(new Blob([source], {type:'text/javascript'}));
+          worker = new Worker(objectURL, {type:'module'});
+          worker.onmessage = (event) => finish(event.data === 'pong' ? null : new Error('El Web Worker respondió con un resultado inesperado.'));
+          worker.onerror = (event) => {
+            const extra = [event?.message, event?.filename, event?.lineno ? `línea ${event.lineno}` : ''].filter(Boolean).join(' · ');
+            finish(new Error('Chrome no pudo ejecutar un Web Worker de tipo módulo desde Blob.' + (extra ? ' ' + extra : '')));
+          };
+          worker.postMessage('ping');
+        } catch (error) {
+          finish(new Error('No se pudo crear el Web Worker: ' + (error?.message || String(error))));
+        }
+      });
+    }
+
+    async function ensureWorkerSupport() {
+      verifyWasmFeatures();
+      if (!workerProbePromise) workerProbePromise = testModuleWorker();
+      try {
+        await workerProbePromise;
+      } catch (error) {
+        const where = location.protocol === 'file:'
+          ? ' Abriste el HTML con file://. Wllama crea su motor dentro de un Worker blob de tipo módulo, y este origen local está bloqueándolo. El archivo GGUF no es el problema. Para usarlo en Chrome Android, la página debe abrirse desde una dirección HTTPS o localhost.'
+          : ' Comprueba que el navegador permita Workers de tipo módulo y URLs blob, y que ninguna política de seguridad los bloquee.';
+        throw new Error((error?.message || String(error)) + where);
+      }
+    }
+
+    async function getWllama() {
+      if (WllamaClass) return {Wllama:WllamaClass};
+      // Para una página HTML independiente se prefiere el paquete ESM empaquetado.
+      // El WASM se mantiene en la misma versión exacta del paquete.
+      const attempts = [
+        {
+          name:'esm.sh (bundle)',
+          load:() => import(`https://esm.sh/@wllama/wllama@${WLLAMA_VERSION}?bundle`)
+        },
+        {
+          name:'jsDelivr (ESM oficial)',
+          load:() => import(`${WLLAMA_CDN}/esm/index.js`)
+        }
+      ];
+      const errors = [];
+      for (const attempt of attempts) {
+        try {
+          const core = await attempt.load();
+          if (typeof core?.Wllama !== 'function') throw new Error('El módulo no exportó la clase Wllama.');
+          WllamaClass = core.Wllama;
+          WllamaImportSource = attempt.name;
+          return {Wllama:WllamaClass};
+        } catch (error) {
+          errors.push(`${attempt.name}: ${error?.message || String(error)}`);
+        }
+      }
+      throw new Error('No se pudo importar Wllama. ' + errors.join(' | '));
+    }
+
+    async function createWllama() {
+      await ensureWorkerSupport();
+      installWorkerDiagnostics();
+      const loaded = await getWllama();
+      const engine = new loaded.Wllama(WLLAMA_CONFIG_PATHS, {
+        allowOffline:true,
+        parallelDownloads:1,
+        suppressNativeLog:false
+      });
+      // Activa explícitamente el WASM de compatibilidad que Wllama publica para
+      // navegadores que carecen de JSPI o relaxed SIMD. En Chrome compatible,
+      // Wllama seleccionará el WASM principal automáticamente.
+      if (typeof engine.setCompat === 'function') engine.setCompat('default');
+      return engine;
+    }
+
+    function wllamaLoadOptions(progressCallback) {
+      return {
+        n_ctx: 1024,
+        n_threads: 1,
+        n_gpu_layers: 0,
+        progressCallback
+      };
+    }
+
+    function updateDownloadProgress({loaded=0,total=0}={}) {
+      const loadedMB = (loaded / 1048576).toFixed(1);
+      const totalMB = total > 0 ? (total / 1048576).toFixed(1) : null;
+      const fraction = total > 0 ? loaded / total : null;
+      const extra = totalMB ? `${loadedMB} MB de ${totalMB} MB descargados. Se guardan en OPFS si el navegador lo permite.` : `${loadedMB} MB descargados...`;
+      setStatus('Descargando Qwen GGUF...', extra, fraction, 'loading');
+    }
+
+    async function opfsDirectory(create=false) {
+      if (!navigator.storage || typeof navigator.storage.getDirectory !== 'function') return null;
+      const root = await navigator.storage.getDirectory();
+      return await root.getDirectoryHandle('samugpt-local-models', {create});
+    }
+
+    async function getSavedManualModel() {
+      try {
+        const dir = await opfsDirectory(false);
+        if (!dir) return null;
+        const handle = await dir.getFileHandle('manual-model.gguf');
+        const file = await handle.getFile();
+        return file.size > 0 ? file : null;
+      } catch (_) { return null; }
+    }
+
+    async function saveManualModel(file) {
+      try {
+        const dir = await opfsDirectory(true);
+        if (!dir) return {file, saved:false, reason:'OPFS no está disponible en este contexto.'};
+        const estimate = await navigator.storage.estimate?.().catch(() => null);
+        const remaining = estimate?.quota && estimate?.usage !== undefined ? estimate.quota - estimate.usage : null;
+        if (remaining !== null && remaining < file.size * 1.03) {
+          return {file, saved:false, reason:'No hay suficiente espacio libre en el almacenamiento del navegador.'};
+        }
+        try { await navigator.storage.persist?.(); } catch (_) {}
+        const handle = await dir.getFileHandle('manual-model.gguf', {create:true});
+        const writable = await handle.createWritable();
+        await writable.write(file);
+        await writable.close();
+        const savedFile = await handle.getFile();
+        if (savedFile.size !== file.size) throw new Error('La copia local quedó incompleta.');
+        return {file:savedFile, saved:true, reason:''};
+      } catch (error) {
+        return {file, saved:false, reason:error?.message || String(error)};
+      }
+    }
+
+    async function stopCurrentEngine() {
+      const old = activeEngine;
+      activeEngine = null;
+      activeType = null;
+      refreshControls();
+      if (!old) return;
+      try {
+        if (typeof old.exit === 'function') await old.exit();
+        else if (typeof old.unload === 'function') await old.unload();
+        else if (typeof old.terminate === 'function') await old.terminate();
+      } catch (error) { console.warn('No se pudo cerrar el motor anterior:', error); }
+    }
+
+    async function loadGGUFFile(file, saveForLater=true) {
+      if (!file || !file.name.toLowerCase().endsWith('.gguf')) throw new Error('Selecciona un archivo con extensión .gguf.');
+      if (!file.size) throw new Error('El archivo seleccionado está vacío.');
+      if (file.size < 1024 * 1024) throw new Error('El archivo es demasiado pequeño para ser un modelo GGUF válido.');
+      const magic = new TextDecoder().decode(await file.slice(0, 4).arrayBuffer());
+      if (magic !== 'GGUF') throw new Error('El archivo no tiene la cabecera GGUF correcta. Comprueba que seleccionaste el modelo .gguf completo y no una página HTML de descarga.');
+      const sizeMB = file.size / 1048576;
+      setStatus('Verificando compatibilidad del motor...', 'Comprobando Web Worker módulo y recursos WASM antes de leer el modelo.', 0.02, 'loading');
+      await ensureWorkerSupport();
+      setStatus('Preparando archivo GGUF...', `${file.name} · ${sizeMB.toFixed(1)} MB.`, 0.04, 'loading');
+      let modelFile = file;
+      let persistenceText = 'Modelo cargado solo para esta sesión.';
+      if (saveForLater) {
+        const saved = await saveManualModel(file);
+        modelFile = saved.file;
+        persistenceText = saved.saved ? 'Copia local guardada en OPFS para volver a abrirla sin seleccionarla de nuevo.' : 'No se pudo guardar una copia permanente: ' + saved.reason;
+      }
+      await stopCurrentEngine();
+      const engine = await createWllama();
+      try {
+        setStatus('Cargando modelo GGUF...', `${modelFile.name} · ${sizeMB.toFixed(1)} MB · 1 hilo · contexto 1024.`, 0.1, 'loading');
+        await engine.loadModel([modelFile], wllamaLoadOptions());
+        activeEngine = engine;
+        activeType = 'gguf';
+        ui.label.textContent = 'Motor: Wllama 4.1 · GGUF';
+        setStatus('Modelo GGUF listo', persistenceText + ' La generación se realiza localmente.', 1, 'ready');
+      } catch (error) {
+        try { await engine.exit(); } catch (_) {}
+        throw error;
+      }
+    }
+
+    async function autoLoadGGUF() {
+      setBusy(true);
+      ui.label.textContent = 'Motor: Wllama · iniciando';
+      try {
+        const savedFile = await getSavedManualModel();
+        if (savedFile) {
+          setStatus('Restaurando modelo GGUF guardado...', `${savedFile.name} · ${(savedFile.size/1048576).toFixed(1)} MB desde OPFS.`, 0.05, 'loading');
+          await loadGGUFFile(savedFile, false);
+          return;
+        }
+        setStatus('Iniciando descarga automática...', 'Se descargará Qwen2.5-1.5B-Instruct Q4_K_M (aprox. 1.12 GB). En siguientes aperturas Wllama intentará reutilizar la copia OPFS.', 0, 'loading');
+        await stopCurrentEngine();
+        const engine = await createWllama();
+        try {
+          await engine.loadModelFromUrl(GGUF_URL, wllamaLoadOptions(updateDownloadProgress));
+          activeEngine = engine;
+          activeType = 'gguf';
+          ui.label.textContent = 'Motor: Wllama 4.1 · GGUF';
+          setStatus('Modelo instalado. Ya funciona sin internet*', 'Qwen GGUF está listo y su modelo se guarda en OPFS. *El HTML, los módulos JS y el WASM también deben seguir disponibles en la caché del navegador.', 1, 'ready');
+        } catch (error) {
+          try { await engine.exit(); } catch (_) {}
+          throw error;
+        }
+      } catch (error) {
+        console.error('Error en carga automática GGUF:', error);
+        ui.label.textContent = 'Motor: no disponible';
+        setStatus('No se pudo cargar el modelo automáticamente', formatError(error) + ' Puedes probar con un archivo GGUF descargado previamente usando el botón Cargar GGUF local.', 0, 'error');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function loadMLC() {
+      setBusy(true);
+      await stopCurrentEngine();
+      try {
+        if (!navigator.gpu) throw new Error('Este Chrome no ofrece WebGPU. WebLLM no puede iniciar el modelo MLC en este navegador.');
+        setStatus('Comprobando WebGPU...', 'Solicitando un adaptador gráfico compatible.', 0.02, 'loading');
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) throw new Error('No se encontró un adaptador WebGPU disponible.');
+        if (!webllm) webllm = await import('https://esm.run/@mlc-ai/web-llm');
+        const model = webllm.prebuiltAppConfig?.model_list?.find(item => item.model_id === MLC_MODEL_ID);
+        if (!model) throw new Error('Esta versión de WebLLM no incluye el modelo MLC solicitado.');
+        const appConfig = {...webllm.prebuiltAppConfig, cacheBackend:'indexeddb'};
+        const engine = await webllm.CreateMLCEngine(MLC_MODEL_ID, {
+          appConfig,
+          initProgressCallback: (report={}) => {
+            const pct = Number.isFinite(report.progress) ? report.progress : null;
+            setStatus('Instalando modelo MLC...', report.text || 'Descargando pesos y preparando WebGPU...', pct, 'loading');
+          }
+        });
+        activeEngine = engine;
+        activeType = 'mlc';
+        ui.label.textContent = 'Motor: WebLLM · MLC';
+        setStatus('Modelo MLC listo', 'Qwen MLC cargado en WebGPU y almacenado en IndexedDB según el soporte del navegador. Los recursos de la librería deben estar disponibles también.', 1, 'ready');
+      } catch (error) {
+        console.error('Error al cargar MLC:', error);
+        ui.label.textContent = 'Motor: no disponible';
+        setStatus('No se pudo cargar el modelo MLC', formatError(error), 0, 'error');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    function formatError(error) {
+      const message = error?.message || String(error);
+      if (/out of memory|allocation failed|memory access out of bounds/i.test(message)) return message + ' El dispositivo pudo quedarse sin memoria; cierra otras pestañas y usa un modelo GGUF más pequeño.';
+      if (/fetch|network|failed to load|ERR_INTERNET|cors/i.test(message)) return message + ' Comprueba internet y vuelve a intentar. Si abriste el archivo con file://, Chrome puede bloquear algunas funciones o la caché.';
+      if (/webgpu|adapter|gpu/i.test(message)) return message + ' WebGPU no está disponible o no es compatible con este dispositivo.';
+      if (/Wllama worker failed/i.test(message)) {
+        const diagnostic = window.__wllamaLastWorkerError;
+        const detail = diagnostic
+          ? ` Detalle capturado: ${diagnostic.message || 'Chrome no entregó un mensaje'}; archivo: ${diagnostic.filename || 'no informado'}; línea: ${diagnostic.line || 'n/d'}; tipo: ${diagnostic.type}; stack: ${diagnostic.stack || 'no disponible'}.`
+          : '';
+        const csp = window.__wllamaCspViolation
+          ? ` Se detectó una política de seguridad que bloqueó ${window.__wllamaCspViolation.blocked || 'un recurso'} en ${window.__wllamaCspViolation.directive || 'una directiva CSP'}.`
+          : '';
+        const originHint = location.protocol === 'file:'
+          ? ' La página está abierta como archivo file://. Wllama necesita crear un Worker de módulo desde Blob; usa HTTPS o localhost si Chrome bloquea ese Worker.'
+          : ` La prueba básica de Worker y WebAssembly ${wasmFeaturesPassed ? 'pasó' : 'no pasó'}, pero el Worker interno de Wllama falló. Importación usada: ${WllamaImportSource || 'no registrada'}.`;
+        return message + detail + csp + originHint + ' El error ocurre antes de verificar los pesos; no demuestra que el GGUF esté dañado.';
+      }
+      return message;
+    }
+
+    async function sendToEngine(messages) {
+      if (!activeEngine) throw new Error('No hay un modelo cargado.');
+      if (activeType === 'mlc') {
+        const result = await activeEngine.chat.completions.create({messages, temperature:0.7, top_p:0.9, max_tokens:256});
+        return String(result?.choices?.[0]?.message?.content || '').trim();
+      }
+      const result = await activeEngine.createChatCompletion({messages, temperature:0.7, top_p:0.9, top_k:40, max_tokens:256, stream:false});
+      return String(result?.choices?.[0]?.message?.content || '').trim();
+    }
+
+    ui.toggle.addEventListener('click', () => {
+      const hidden = ui.panels.classList.toggle('hide');
+      ui.toggle.textContent = hidden ? 'Mostrar info' : 'Ocultar info';
+    });
+
+    ui.btnGGUF.addEventListener('click', () => {
+      // El click programático ocurre directamente dentro del gesto del usuario para abrir el selector Android.
+      ui.fileGGUF.click();
+    });
+
+    ui.fileGGUF.addEventListener('change', async (event) => {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file || busy || generating) return;
+      setBusy(true);
+      try {
+        await loadGGUFFile(file, true);
+      } catch (error) {
+        console.error('Error cargando el GGUF local:', error);
+        ui.label.textContent = 'Motor: error';
+        setStatus('No se pudo cargar el archivo GGUF', formatError(error), 0, 'error');
+      } finally { setBusy(false); }
+    });
+
+    ui.btnMLC.addEventListener('click', loadMLC);
+
+    ui.form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const question = ui.prompt.value.trim();
+      if (!question || !activeEngine || busy || generating) return;
+      ui.prompt.value = '';
+      addMessage('user', question);
+      const answerNode = addMessage('assistant', '');
+      generating = true;
+      ui.thinking.classList.add('on');
+      refreshControls();
+      try {
+        const messages = [systemPrompt, ...history.slice(-10), {role:'user', content:question}];
+        const answer = await sendToEngine(messages);
+        answerNode.textContent = answer || 'El modelo terminó sin devolver texto.';
+        history.push({role:'user', content:question}, {role:'assistant', content:answer});
+        if (history.length > 20) history = history.slice(-20);
+      } catch (error) {
+        console.error('Error al generar la respuesta:', error);
+        answerNode.textContent = 'Error al generar la respuesta: ' + formatError(error);
+      } finally {
+        generating = false;
+        ui.thinking.classList.remove('on');
+        refreshControls();
+        ui.chat.scrollTop = ui.chat.scrollHeight;
+        if (activeEngine) ui.prompt.focus();
+      }
+    });
+
+    function showStartupEnvironment() {
+      if (location.protocol === 'file:') {
+        setStatus('HTML abierto como archivo local', 'Se comprobará si Chrome permite Worker módulo desde Blob. Si falla, Wllama no podrá ejecutar el motor desde file://; necesitarás abrir la app desde HTTPS o localhost.', null, 'loading');
+      }
+      if (!navigator.storage?.getDirectory) {
+        setStatus('Almacenamiento persistente limitado', 'OPFS no está disponible en este navegador. La carga local GGUF puede funcionar esta sesión, pero no se garantiza restaurarla automáticamente.', null, 'loading');
+      }
+    }
+
+    detectDevice();
+    startMemoryMonitor();
+    showStartupEnvironment();
+    // Prueba pequeña antes de intentar descargar el modelo grande.
+    ensureWorkerSupport().then(() => {
+      setStatus('Motor compatible', 'Web Worker módulo disponible. Se comprobará si existe un GGUF guardado y, si no, se iniciará la descarga automática.', 0, 'loading');
+      autoLoadGGUF();
+    }).catch(error => {
+      console.error('Wllama no puede iniciar en este origen:', error);
+      ui.label.textContent = 'Motor: Worker no disponible';
+      setStatus('No se puede iniciar Wllama en este origen', formatError(error), 0, 'error');
+      refreshControls();
+    });
+  </script>
+</body>
+</html>
