@@ -883,7 +883,7 @@
     }
 
     function updateActiveModelLabels() {
-      const label = activeEngine ? activeModelLabel : (activeModelLabel || "Sin modelo cargado");
+      const label = activeEngine ? activeModelLabel : "Sin modelo cargado";
       ui.chatModelTitle.textContent = label;
       ui.composerModelName.textContent = label === "Sin modelo cargado" ? "Modelo ▾" : label.replace(/ Instruct$/i, "");
     }
