@@ -1,6 +1,6 @@
-const SHELL_CACHE = "samugpt-shell-v2";
+const SHELL_CACHE = "samugpt-shell-v3";
 const ENGINE_CACHE = "samugpt-wllama-4.1.0";
-const SHELL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const SHELL_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 const ENGINE_ASSETS = [
   {url:"https://esm.sh/@wllama/wllama@4.1.0?bundle", path:"./vendor/wllama.bundle.js", label:"Wllama JavaScript"},
   {url:"https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm/wllama.wasm", path:"./vendor/wllama.wasm", label:"Wllama WebAssembly principal"},

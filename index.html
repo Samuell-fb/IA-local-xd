@@ -4,20 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08131d">
+  <meta name="application-name" content="SamuGPT Local">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="SamuGPT Local: asistente de IA GGUF completamente local y preparado para funcionar sin conexión.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <title>SamuGPT Local · Offline</title>
   <style>
     :root{color-scheme:dark;--bg:#07111a;--panel:#101f2b;--panel2:#142938;--line:#28404e;--text:#edf7fb;--muted:#9bb0bb;--mint:#55e0bd;--cyan:#56c9f2;--red:#ff7777;--amber:#ffc66d;--radius:18px}
     *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 0 0,#153343 0,transparent 42%),linear-gradient(155deg,#08131d,#050b12)}
-    button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.42;cursor:not-allowed}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;background:#07131de8;border-bottom:1px solid var(--line);flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#06201d;font-weight:900;background:linear-gradient(135deg,var(--mint),var(--cyan));flex-shrink:0}.brand h1{font-size:14px;margin:0 0 3px}.sub{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}.dot.ready{background:var(--mint)}.dot.error{background:var(--red)}.small-btn,.action-btn,.send-btn{border:1px solid var(--line);border-radius:13px;color:var(--text);background:#ffffff0b;padding:10px 11px;font-size:11px;font-weight:750}.small-btn{white-space:nowrap}.panels{padding:10px 12px 3px;overflow:auto;max-height:54dvh;flex-shrink:0}.panels.hide{display:none}.panel{background:linear-gradient(145deg,#142938ee,#0c1b26ee);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:9px}.status-row,.panel-head{display:flex;justify-content:space-between;gap:9px;align-items:center}.status-title{font-size:12px;font-weight:800;line-height:1.35}.percent{font:700 11px ui-monospace,monospace;color:var(--cyan);white-space:nowrap}.track{height:7px;border-radius:20px;overflow:hidden;background:#ffffff16;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8d84ff,var(--cyan),var(--mint));transition:width .2s}.detail{font-size:10px;color:var(--muted);line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}.model-select{width:100%;margin-top:8px;background:#132633;color:var(--text);border:1px solid #ffffff24;border-radius:12px;padding:11px;font-size:12px}.model-description{font-size:10px;color:var(--muted);line-height:1.45;margin:7px 1px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.action-btn{min-height:53px;text-align:left;padding:10px 11px;background:#ffffff08}.action-btn.primary{border-color:#55e0bd55;background:#55e0bd0e}.action-btn.secondary{border-color:#56c9f255;background:#56c9f20e}.action-btn b{display:block;font-size:11px}.action-btn small{display:block;color:var(--muted);font-size:9px;font-weight:500;margin-top:4px;line-height:1.3}.fine{color:#90a7b2;font-size:9px;line-height:1.5;margin:7px 2px 3px}.notice{border:1px solid #ffc66d55;background:#ffc66d0c;color:#d7c49e;padding:9px 10px;border-radius:12px;font-size:9px;line-height:1.45;margin:0 0 9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.metric span{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}.metric strong{display:block;font-size:10px;overflow-wrap:anywhere}.ram-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;font-weight:750}.ram-top strong{color:var(--mint);font:700 10px ui-monospace,monospace}.ram-track{height:6px;border-radius:20px;background:#ffffff13;overflow:hidden;margin-top:8px}.ram-fill{height:100%;width:0;background:var(--mint)}.device-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:10px;color:var(--muted)}.device-grid strong{color:var(--text);font-weight:650;overflow-wrap:anywhere}.ua{grid-column:1/-1;line-height:1.35}.chat{flex:1;min-height:75px;overflow:auto;padding:14px 13px 18px;scroll-behavior:smooth}.msg{max-width:91%;width:fit-content;margin:0 0 10px;padding:11px 13px;border-radius:17px;background:#142735;border:1px solid #ffffff12;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{border-top-left-radius:5px}.msg.user{margin-left:auto;color:#05201d;background:linear-gradient(135deg,#5ce4bc,#46c4e9);border:0;font-weight:550;border-top-right-radius:5px}.msg-label{font-size:9px;letter-spacing:.3px;color:var(--mint);font-weight:850;margin-bottom:4px}.welcome{font-size:10px;color:var(--muted);text-align:center;line-height:1.45;margin:4px 8px 0}.composer{flex-shrink:0;padding:8px 11px max(10px,env(safe-area-inset-bottom));background:#07131df0;border-top:1px solid var(--line)}.thinking{display:none;align-items:center;gap:7px;color:var(--mint);font-size:10px;padding:0 7px 7px}.thinking.on{display:flex}.pulse{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse .8s infinite alternate}@keyframes pulse{to{opacity:.3;transform:scale(.7)}}.form{display:flex;gap:8px;align-items:center}.field{flex:1;min-width:0;background:#132633;color:var(--text);border:1px solid #ffffff1c;border-radius:14px;padding:13px 14px;font-size:13px;outline:0}.field:focus{border-color:#55e0bd99}.send-btn{min-width:74px;background:linear-gradient(135deg,var(--mint),var(--cyan));border:0;color:#06201d;padding:13px 15px}.send-btn:disabled{background:#223641;color:#7d929d;opacity:1}.hidden{display:none!important}@media(min-width:720px){body{max-width:760px;margin:0 auto;border-inline:1px solid var(--line)}.panels{max-height:420px}.msg{max-width:78%}}
+    button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.42;cursor:not-allowed}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;background:#07131de8;border-bottom:1px solid var(--line);flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#06201d;font-weight:900;background:linear-gradient(135deg,var(--mint),var(--cyan));flex-shrink:0}.brand h1{font-size:14px;margin:0 0 3px}.sub{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}.dot.ready{background:var(--mint)}.dot.error{background:var(--red)}.small-btn,.action-btn,.send-btn{border:1px solid var(--line);border-radius:13px;color:var(--text);background:#ffffff0b;padding:10px 11px;font-size:11px;font-weight:750}.small-btn{white-space:nowrap}.header-actions{display:flex;align-items:center;gap:7px}.install-btn{border-color:#55e0bd66;color:var(--mint);background:#55e0bd12}.install-btn[hidden]{display:none}.panels{padding:10px 12px 3px;overflow:auto;max-height:54dvh;flex-shrink:0}.panels.hide{display:none}.panel{background:linear-gradient(145deg,#142938ee,#0c1b26ee);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:9px}.status-row,.panel-head{display:flex;justify-content:space-between;gap:9px;align-items:center}.status-title{font-size:12px;font-weight:800;line-height:1.35}.percent{font:700 11px ui-monospace,monospace;color:var(--cyan);white-space:nowrap}.track{height:7px;border-radius:20px;overflow:hidden;background:#ffffff16;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8d84ff,var(--cyan),var(--mint));transition:width .2s}.detail{font-size:10px;color:var(--muted);line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}.model-select{width:100%;margin-top:8px;background:#132633;color:var(--text);border:1px solid #ffffff24;border-radius:12px;padding:11px;font-size:12px}.model-description{font-size:10px;color:var(--muted);line-height:1.45;margin:7px 1px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.action-btn{min-height:53px;text-align:left;padding:10px 11px;background:#ffffff08}.action-btn.primary{border-color:#55e0bd55;background:#55e0bd0e}.action-btn.secondary{border-color:#56c9f255;background:#56c9f20e}.action-btn b{display:block;font-size:11px}.action-btn small{display:block;color:var(--muted);font-size:9px;font-weight:500;margin-top:4px;line-height:1.3}.fine{color:#90a7b2;font-size:9px;line-height:1.5;margin:7px 2px 3px}.notice{border:1px solid #ffc66d55;background:#ffc66d0c;color:#d7c49e;padding:9px 10px;border-radius:12px;font-size:9px;line-height:1.45;margin:0 0 9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.metric span{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}.metric strong{display:block;font-size:10px;overflow-wrap:anywhere}.ram-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;font-weight:750}.ram-top strong{color:var(--mint);font:700 10px ui-monospace,monospace}.ram-track{height:6px;border-radius:20px;background:#ffffff13;overflow:hidden;margin-top:8px}.ram-fill{height:100%;width:0;background:var(--mint)}.device-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:10px;color:var(--muted)}.device-grid strong{color:var(--text);font-weight:650;overflow-wrap:anywhere}.ua{grid-column:1/-1;line-height:1.35}.chat{flex:1;min-height:75px;overflow:auto;padding:14px 13px 18px;scroll-behavior:smooth}.msg{max-width:91%;width:fit-content;margin:0 0 10px;padding:11px 13px;border-radius:17px;background:#142735;border:1px solid #ffffff12;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{border-top-left-radius:5px}.msg.user{margin-left:auto;color:#05201d;background:linear-gradient(135deg,#5ce4bc,#46c4e9);border:0;font-weight:550;border-top-right-radius:5px}.msg-label{font-size:9px;letter-spacing:.3px;color:var(--mint);font-weight:850;margin-bottom:4px}.welcome{font-size:10px;color:var(--muted);text-align:center;line-height:1.45;margin:4px 8px 0}.composer{flex-shrink:0;padding:8px 11px max(10px,env(safe-area-inset-bottom));background:#07131df0;border-top:1px solid var(--line)}.thinking{display:none;align-items:center;gap:7px;color:var(--mint);font-size:10px;padding:0 7px 7px}.thinking.on{display:flex}.pulse{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse .8s infinite alternate}@keyframes pulse{to{opacity:.3;transform:scale(.7)}}.form{display:flex;gap:8px;align-items:center}.field{flex:1;min-width:0;background:#132633;color:var(--text);border:1px solid #ffffff1c;border-radius:14px;padding:13px 14px;font-size:13px;outline:0}.field:focus{border-color:#55e0bd99}.send-btn{min-width:74px;background:linear-gradient(135deg,var(--mint),var(--cyan));border:0;color:#06201d;padding:13px 15px}.send-btn:disabled{background:#223641;color:#7d929d;opacity:1}.hidden{display:none!important}@media(min-width:720px){body{max-width:760px;margin:0 auto;border-inline:1px solid var(--line)}.panels{max-height:420px}.msg{max-width:78%}}
   </style>
 </head>
 <body>
   <header class="top">
     <div class="brand"><div class="logo">S</div><div style="min-width:0"><h1>SamuGPT Local</h1><div class="sub"><span id="dot" class="dot"></span><span id="engine-label">Motor: sin preparar</span></div></div></div>
-    <button id="toggle" class="small-btn" type="button">Ocultar ajustes</button>
+    <div class="header-actions"><button id="install-app" class="small-btn install-btn" type="button">Instalar app</button><button id="toggle" class="small-btn" type="button">Ocultar ajustes</button></div>
   </header>
 
   <section id="panels" class="panels">
@@ -119,7 +126,7 @@
     const $ = id => document.getElementById(id);
     const ui = {
       dot:$("dot"), label:$("engine-label"), status:$("status"), detail:$("detail"), percent:$("percent"), progress:$("progress"),
-      panels:$("panels"), toggle:$("toggle"), engine:$("btn-engine"), engineCache:$("engine-cache-status"),
+      panels:$("panels"), toggle:$("toggle"), install:$("install-app"), engine:$("btn-engine"), engineCache:$("engine-cache-status"),
       modelSelect:$("model-select"), modelDescription:$("model-description"), download:$("btn-download"), load:$("btn-load"),
       remove:$("btn-delete"), import:$("btn-import"), file:$("file-gguf"), saved:$("saved-status"),
       chat:$("chat"), form:$("form"), prompt:$("prompt"), send:$("send"), thinking:$("thinking")
@@ -132,6 +139,7 @@
     let history = [];
     let swRegistration = null;
     let enginePrepared = false;
+    let deferredInstallPrompt = null;
     const systemPrompt = {
       role:"system",
       content:"Eres SamuGPT Local, un asistente útil, responsable y preciso. Responde en español claro y natural. No inventes datos; reconoce cuando no sepas algo. Sé breve cuando la pregunta sea sencilla."
@@ -534,6 +542,52 @@
       const hidden = ui.panels.classList.toggle("hide");
       ui.toggle.textContent = hidden ? "Mostrar ajustes" : "Ocultar ajustes";
     });
+
+    function isStandaloneApp() {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    }
+
+    function configureInstallExperience() {
+      ui.install.hidden = isStandaloneApp();
+    }
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      ui.install.hidden = false;
+      ui.install.disabled = false;
+      ui.install.textContent = "Instalar app";
+    });
+
+    ui.install.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        const installPrompt = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        ui.install.disabled = true;
+        try {
+          await installPrompt.prompt();
+          const choice = await installPrompt.userChoice;
+          ui.install.disabled = false;
+          if (choice && choice.outcome === "accepted") {
+            ui.install.hidden = true;
+            addMessage("assistant", "Instalación aceptada. SamuGPT Local debería aparecer en tu lista de aplicaciones.");
+          } else {
+            ui.install.textContent = "Instalar app";
+          }
+        } catch (error) {
+          ui.install.disabled = false;
+          addMessage("assistant", "Chrome no pudo abrir el aviso de instalación. Abre el menú ⋮ y busca «Instalar aplicación» o «Añadir a pantalla principal».");
+        }
+        return;
+      }
+      addMessage("assistant", "Para instalar SamuGPT Local en Android: abre esta página con Google Chrome, toca el menú ⋮ y elige «Instalar aplicación» o «Añadir a pantalla principal». Después aparecerá un icono en tu teléfono y podrás abrirla como una app independiente. La URL seguirá siendo su origen técnico, pero ya no tendrás que escribirla cada vez.");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      ui.install.hidden = true;
+      addMessage("assistant", "SamuGPT Local quedó instalada. Ábrela desde su icono en la lista de aplicaciones.");
+    });
     ui.modelSelect.addEventListener("change", updateModelDescription);
     ui.engine.addEventListener("click", async () => {
       try { await prepareEngine(); }
@@ -588,6 +642,7 @@
     });
 
     detectDevice();
+    configureInstallExperience();
     startMemoryMonitor();
     installServiceWorker();
     updateModelDescription();
