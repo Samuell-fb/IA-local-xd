@@ -955,7 +955,7 @@
         if (!blob || !mediaNode) return false;
         const objectUrl = URL.createObjectURL(blob);
         mediaNode.src = objectUrl;
-        wrap.insertBefore(mediaNode, copy);
+        wrap.appendChild(mediaNode);
         size.textContent = fileSizeLabel(meta.size) + " · guardado en este dispositivo";
         return true;
       };
