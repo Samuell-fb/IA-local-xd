@@ -1,7 +1,7 @@
 # Lista de verificación de publicación y prueba
 
 ## Publicación
-- [ ] Confirmar que la rama `main` contiene el chat completo, el logo, la PWA y la caché `samugpt-shell-v7`.
+- [ ] Confirmar que la rama `main` contiene el chat completo, el logo, la PWA y la caché `samugpt-shell-v8`.
 - [ ] Confirmar que GitHub Pages terminó el despliegue del commit esperado.
 - [ ] Abrir la PWA, recargar con internet y comprobar la nueva versión del Service Worker.
 
