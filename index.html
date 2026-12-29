@@ -955,7 +955,8 @@
         if (!blob || !mediaNode) return false;
         const objectUrl = URL.createObjectURL(blob);
         mediaNode.src = objectUrl;
-        wrap.appendChild(mediaNode);
+        if (copy.parentNode === wrap) wrap.insertBefore(mediaNode, copy);
+        else wrap.appendChild(mediaNode);
         size.textContent = fileSizeLabel(meta.size) + " · guardado en este dispositivo";
         return true;
       };
@@ -1115,7 +1116,7 @@
         }
         const metaBox = document.createElement("div"); metaBox.className = "attachment-meta";
         const strong = document.createElement("strong"); strong.textContent = meta.name;
-        const small = document.createElement("small"); small.textContent = fileSizeLabel(meta.size);
+        const small = document.createElement("small"); small.textContent = fileSizeLabel(meta.size) + " · se conserva en este dispositivo";
         metaBox.append(strong, small);
         const remove = document.createElement("button"); remove.className = "attachment-remove"; remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", "Quitar " + meta.name);
         remove.addEventListener("click", () => {
@@ -1215,10 +1216,11 @@
       const visionRow = document.createElement("div"); visionRow.className = "model-option";
       const visionCopy = document.createElement("div"); visionCopy.className = "model-option-copy";
       const visionName = document.createElement("strong"); visionName.textContent = "SmolVLM-256M-Instruct · visión";
-      const visionDetail = document.createElement("small"); visionDetail.textContent = "Modelo pequeño para describir imágenes y responder preguntas visuales. Requiere un motor multimodal distinto de Wllama.";
-      const visionBadge = document.createElement("span"); visionBadge.className = "model-badge muted"; visionBadge.textContent = "Investigado · aún no instalable en esta versión";
+      const visionDetail = document.createElement("small"); visionDetail.textContent = "SmolVLM-256M puede analizar imágenes, pero necesita un motor Android/OpenCL o LiteRT distinto de Wllama. No se instala desde esta biblioteca GGUF.";
+      const visionBadge = document.createElement("span"); visionBadge.className = "model-badge muted"; visionBadge.textContent = "Candidato Adreno 6xx · no verificado en Adreno 610";
       visionCopy.append(visionName, visionDetail, visionBadge);
-      const visionAction = document.createElement("button"); visionAction.type = "button"; visionAction.textContent = "No disponible"; visionAction.disabled = true;
+      const visionAction = document.createElement("button"); visionAction.type = "button"; visionAction.textContent = "Ver alternativa";
+      visionAction.addEventListener("click", () => window.open("https://play.google.com/store/apps/details?id=com.edgi.app", "_blank", "noopener"));
       visionRow.append(visionCopy, visionAction); ui.modelList.appendChild(visionRow);
     }
 
