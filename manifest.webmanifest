@@ -2,15 +2,21 @@
   "id": "./",
   "name": "SamuGPT Local",
   "short_name": "SamuGPT",
-  "description": "Tu asistente de IA local. Ejecuta modelos GGUF directamente en tu dispositivo.",
+  "description": "SamuGPT Local: asistente de IA privado con identidad visual verde y naranja. Ejecuta modelos GGUF en tu dispositivo.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07111a",
-  "theme_color": "#08131d",
+  "background_color": "#0d140e",
+  "theme_color": "#102015",
   "prefer_related_applications": false,
   "icons": [
+    {
+      "src": "./samugpt-logo.webp",
+      "sizes": "384x384",
+      "type": "image/webp",
+      "purpose": "any"
+    },
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
