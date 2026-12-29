@@ -10,7 +10,7 @@ En Android, abre la dirección con Chrome y selecciona **Instalar app**. La PWA 
 
 ## Identidad visual
 
-El emblema oficial de SamuGPT usa la paleta verde, verde lima, naranja y blanco. El recurso optimizado `samugpt-logo.webp` se utiliza en el encabezado, la portada, la bienvenida del chat y la identidad de la PWA. Su tamaño optimizado es pequeño para no penalizar la carga en teléfonos con memoria limitada.
+El emblema oficial de SamuGPT usa la paleta verde, verde lima, naranja y blanco. El recurso optimizado `samugpt-logo.webp` se utiliza en el encabezado, la portada, la bienvenida y el icono de la PWA. Los iconos de instalación `icon-192.png` y `icon-512.webp` usan el mismo emblema en tamaños destinados a Android. Su tamaño optimizado es pequeño para no penalizar la carga en teléfonos con memoria limitada.
 
 La interfaz conserva un fondo oscuro para dar contraste al emblema y utiliza acentos verdes y naranjas en botones, tarjetas, estados y controles.
 
