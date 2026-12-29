@@ -320,9 +320,9 @@
         <div class="step-title"><span class="step-number">01</span><div class="step-copy"><small>PRIMER PASO</small><strong>Prepara el motor offline</strong></div></div>
         <span class="section-tag">Una sola vez</span>
       </div>
-      <p class="detail">Guarda Wllama y sus archivos WebAssembly en este dispositivo. Solo necesitarás internet durante la preparación inicial.</p>
-      <button id="btn-engine" class="action-btn primary" type="button" style="width:100%;margin-top:11px"><b>↧　Preparar motor offline</b><small>Descarga y guarda los componentes necesarios.</small></button>
-      <p id="engine-cache-status" class="fine">Motor offline: todavía no preparado.</p>
+      <p class="detail">Guarda la interfaz, el motor Wllama y sus archivos WebAssembly. Esta preparación inicial necesita internet; el modelo GGUF se descarga o importa por separado.</p>
+      <button id="btn-engine" class="action-btn primary" type="button" style="width:100%;margin-top:11px"><b>↧　Preparar SamuGPT para modo avión</b><small>Guarda la interfaz, el motor y los archivos necesarios en este teléfono.</small></button>
+      <p id="engine-cache-status" class="fine">Preparación offline: revisando interfaz, motor y modelos locales…</p>
     </div>
 
     <div class="panel">
@@ -451,6 +451,7 @@
     let activeModelLabel = localStorage.getItem("samugpt-active-model") || "Sin modelo cargado";
     let swRegistration = null;
     let enginePrepared = false;
+    let shellPrepared = false;
     let deferredInstallPrompt = null;
     const ATTACHMENT_DB_NAME = "samugpt-attachments-v1";
     let attachmentDbPromise = null;
@@ -518,6 +519,34 @@
       try { return await navigator.storage.estimate(); } catch (_) { return null; }
     }
 
+    async function hasAnyStoredModel() {
+      for (const id of Object.keys(MODELS)) {
+        if (await getStoredFile(MODELS[id].file)) return true;
+      }
+      return !!(await getStoredFile("manual-import.gguf"));
+    }
+
+    async function updateOfflineReadiness() {
+      if (!swRegistration) return;
+      try {
+        const state = await requestWorkerMessage({type:"CHECK_OFFLINE"});
+        shellPrepared = !!state.shellReady;
+        enginePrepared = !!state.engineReady;
+        const modelSaved = await hasAnyStoredModel();
+        if (shellPrepared && enginePrepared && modelSaved) {
+          ui.engineCache.textContent = "Listo para modo avión: interfaz, motor y al menos un GGUF están guardados. Carga el modelo antes de desconectarte.";
+        } else if (shellPrepared && enginePrepared) {
+          ui.engineCache.textContent = "Interfaz y motor guardados. Falta descargar o importar al menos un modelo GGUF.";
+        } else if (shellPrepared) {
+          ui.engineCache.textContent = "Interfaz guardada. Falta preparar el motor y guardar un modelo GGUF.";
+        } else {
+          ui.engineCache.textContent = "Aún falta guardar la interfaz para el uso sin conexión.";
+        }
+      } catch (error) {
+        ui.engineCache.textContent = "No se pudo comprobar la preparación offline: " + friendlyError(error);
+      }
+    }
+
     async function updateSavedStatus() {
       const rows = [];
       for (const id of Object.keys(MODELS)) {
@@ -529,6 +558,7 @@
       ui.saved.textContent = rows.length ? "Guardados en este navegador: " + rows.join(" · ") : "Todavía no hay modelos guardados en este navegador.";
       ui.load.disabled = busy || generating || !await hasSelectedModel();
       ui.remove.disabled = busy || generating || !await hasSelectedModel();
+      if (swRegistration) await updateOfflineReadiness();
     }
 
     async function hasSelectedModel() {
@@ -551,15 +581,10 @@
         .then(async registration => {
           swRegistration = registration;
           await navigator.serviceWorker.ready;
-          const cacheState = await requestWorkerMessage({type:"CHECK_ENGINE"}).catch(() => ({ready:false}));
-          enginePrepared = !!cacheState.ready;
-          if (enginePrepared) {
-            ui.engineCache.textContent = "Motor offline preparado: JavaScript y WebAssembly guardados en caché.";
-          } else if (navigator.serviceWorker.controller) {
-            ui.engineCache.textContent = "Service Worker activo. Falta preparar los archivos del motor offline.";
-          } else {
-            ui.engineCache.textContent = "Service Worker instalado. Si esta es la primera visita, recarga la página una vez para que controle la app.";
-          }
+          const cacheState = await requestWorkerMessage({type:"CHECK_OFFLINE"}).catch(() => ({shellReady:false,engineReady:false}));
+          shellPrepared = !!cacheState.shellReady;
+          enginePrepared = !!cacheState.engineReady;
+          await updateOfflineReadiness();
           return true;
         })
         .catch(error => {
@@ -601,21 +626,23 @@
     async function prepareEngine() {
       setBusy(true);
       try {
-        const existing = await requestWorkerMessage({type:"CHECK_ENGINE"});
-        if (existing.ready) {
+        const existing = await requestWorkerMessage({type:"CHECK_OFFLINE"});
+        if (existing.shellReady && existing.engineReady) {
+          shellPrepared = true;
           enginePrepared = true;
-          ui.engineCache.textContent = "Motor offline preparado: JavaScript y WebAssembly guardados en caché.";
-          setStatus("Motor offline disponible", "Los recursos ya estaban guardados. Puedes cargar modelos aunque no tengas internet.", 1, "ready");
+          await updateOfflineReadiness();
+          setStatus("Preparación offline completa", "La interfaz y el motor están guardados. Descarga o importa un GGUF y cárgalo antes de activar modo avión.", 1, "ready");
           return;
         }
-        if (!navigator.onLine) throw new Error("Conéctate a internet para preparar los archivos del motor por primera y única vez.");
-        setStatus("Preparando archivos del motor...", "Guardando Wllama y sus dos archivos WebAssembly en la caché local.", 0, "loading");
-        await requestWorkerMessage({type:"PREPARE_ENGINE"}, data => {
-          setStatus("Preparando motor offline...", data.label || "Guardando recursos locales...", data.progress, "loading");
+        if (!navigator.onLine) throw new Error("La primera preparación necesita internet. Conéctate, pulsa este botón y luego descarga o importa un modelo GGUF.");
+        setStatus("Preparando SamuGPT para modo avión...", "Guardando la interfaz, Wllama y los archivos WebAssembly dentro de este dispositivo.", 0, "loading");
+        const result = await requestWorkerMessage({type:"PREPARE_OFFLINE"}, data => {
+          setStatus("Preparando SamuGPT para modo avión...", data.label || "Guardando recursos locales...", data.progress, "loading");
         });
-        enginePrepared = true;
-        ui.engineCache.textContent = "Motor offline preparado: JavaScript y WebAssembly guardados en caché.";
-        setStatus("Motor offline preparado", "Los recursos del motor ya están guardados. Ahora puedes descargar un GGUF manualmente.", 1, "ready");
+        shellPrepared = !!result.shellReady;
+        enginePrepared = !!result.engineReady;
+        await updateOfflineReadiness();
+        setStatus("Preparación offline completa", "La interfaz y el motor ya están guardados. Ahora descarga o importa un modelo GGUF, cárgalo y prueba una respuesta.", 1, "ready");
       } finally {
         setBusy(false);
       }
@@ -1459,7 +1486,7 @@
     updateActiveModelLabels();
     restoreConversation();
     renderMemoryPreview();
-    setStatus("Modo manual activado", "No hay descargas automáticas. Prepara el motor, descarga un modelo y cárgalo cuando tú lo decidas.", 0, "loading");
+    setStatus("Modo manual activado", "La primera preparación requiere internet. Después de guardar interfaz, motor y un GGUF, podrás cargarlo y conversar sin conexión.", 0, "loading");
     if (navigator.serviceWorker) {
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         ui.engineCache.textContent = "Service Worker activo y controlando la app.";
