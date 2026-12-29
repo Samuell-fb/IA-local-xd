@@ -226,8 +226,12 @@
         .then(async registration => {
           swRegistration = registration;
           await navigator.serviceWorker.ready;
-          if (navigator.serviceWorker.controller) {
-            ui.engineCache.textContent = "Service Worker activo. La interfaz puede abrirse desde la caché offline.";
+          const cacheState = await requestWorkerMessage({type:"CHECK_ENGINE"}).catch(() => ({ready:false}));
+          enginePrepared = !!cacheState.ready;
+          if (enginePrepared) {
+            ui.engineCache.textContent = "Motor offline preparado: JavaScript y WebAssembly guardados en caché.";
+          } else if (navigator.serviceWorker.controller) {
+            ui.engineCache.textContent = "Service Worker activo. Falta preparar los archivos del motor offline.";
           } else {
             ui.engineCache.textContent = "Service Worker instalado. Si esta es la primera visita, recarga la página una vez para que controle la app.";
           }
@@ -270,10 +274,17 @@
     }
 
     async function prepareEngine() {
-      if (!navigator.onLine) throw new Error("Conéctate a internet para preparar los archivos del motor por primera y única vez.");
       setBusy(true);
-      setStatus("Preparando archivos del motor...", "Guardando Wllama y sus dos archivos WebAssembly en la caché local.", 0, "loading");
       try {
+        const existing = await requestWorkerMessage({type:"CHECK_ENGINE"});
+        if (existing.ready) {
+          enginePrepared = true;
+          ui.engineCache.textContent = "Motor offline preparado: JavaScript y WebAssembly guardados en caché.";
+          setStatus("Motor offline disponible", "Los recursos ya estaban guardados. Puedes cargar modelos aunque no tengas internet.", 1, "ready");
+          return;
+        }
+        if (!navigator.onLine) throw new Error("Conéctate a internet para preparar los archivos del motor por primera y única vez.");
+        setStatus("Preparando archivos del motor...", "Guardando Wllama y sus dos archivos WebAssembly en la caché local.", 0, "loading");
         await requestWorkerMessage({type:"PREPARE_ENGINE"}, data => {
           setStatus("Preparando motor offline...", data.label || "Guardando recursos locales...", data.progress, "loading");
         });
