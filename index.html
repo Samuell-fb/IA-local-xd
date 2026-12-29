@@ -1222,6 +1222,16 @@
       const visionAction = document.createElement("button"); visionAction.type = "button"; visionAction.textContent = "Ver alternativa";
       visionAction.addEventListener("click", () => window.open("https://play.google.com/store/apps/details?id=com.edgi.app", "_blank", "noopener"));
       visionRow.append(visionCopy, visionAction); ui.modelList.appendChild(visionRow);
+
+      const galleryRow = document.createElement("div"); galleryRow.className = "model-option";
+      const galleryCopy = document.createElement("div"); galleryCopy.className = "model-option-copy";
+      const galleryName = document.createElement("strong"); galleryName.textContent = "Google AI Edge Gallery · Ask Image";
+      const galleryDetail = document.createElement("small"); galleryDetail.textContent = "Aplicación independiente de Google con análisis local de fotografías y herramientas multimodales. Android 12+; no publica una garantía de RAM para este teléfono.";
+      const galleryBadge = document.createElement("span"); galleryBadge.className = "model-badge muted"; galleryBadge.textContent = "Alternativa externa · no integrada en SamuGPT";
+      galleryCopy.append(galleryName, galleryDetail, galleryBadge);
+      const galleryAction = document.createElement("button"); galleryAction.type = "button"; galleryAction.textContent = "Ver app";
+      galleryAction.addEventListener("click", () => window.open("https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery", "_blank", "noopener"));
+      galleryRow.append(galleryCopy, galleryAction); ui.modelList.appendChild(galleryRow);
     }
 
     function showMemoryModal() {
