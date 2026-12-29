@@ -1,43 +1,39 @@
 # Lista de verificación de publicación y prueba
 
-## Publicación web
-- [ ] Confirmar que `main` contiene la interfaz de chat completa, `sw.js`, manifiesto e iconos.
+## Publicación
+- [ ] Confirmar que la rama `main` contiene el chat completo, el logo, la PWA y la caché `samugpt-shell-v7`.
 - [ ] Confirmar que GitHub Pages terminó el despliegue del commit esperado.
-- [ ] Abrir la URL pública y comprobar que carga el diseño actualizado.
-- [ ] Recargar la PWA y confirmar que el Service Worker activa `samugpt-shell-v5`.
+- [ ] Abrir la PWA, recargar con internet y comprobar la nueva versión del Service Worker.
 
-## Chat y selector de modelos
-- [ ] Tocar **Abrir chat** y comprobar que se muestra a pantalla completa con animación.
-- [ ] Confirmar que el modelo activo aparece en la barra superior.
-- [ ] Abrir el selector junto a **Enviar**.
-- [ ] Probar las dos rutas: importar un GGUF desde Archivos y abrir la biblioteca de modelos.
-- [ ] Confirmar que aparecen los modelos de la biblioteca y los GGUF descargados/importados.
-- [ ] Descargar y cargar un modelo de la biblioteca manualmente.
+## Chat, selector y memoria
+- [ ] Abrir el chat a pantalla completa y comprobar la animación.
+- [ ] Confirmar que el modelo activo aparece arriba y el selector junto a Enviar.
+- [ ] Probar importar GGUF y activar un modelo descargado desde la biblioteca.
+- [ ] Enviar varios mensajes, cerrar la PWA y comprobar restauración de historial y memoria.
+- [ ] Abrir la vista de memoria y borrar memoria/historial cuando se solicite.
 
-## Memoria
-- [ ] Mantener una conversación con varios mensajes y respuestas.
-- [ ] Cerrar y volver a abrir la PWA.
-- [ ] Confirmar que historial y memoria local siguen disponibles.
-- [ ] Abrir **Memoria**, revisar el resumen y probar el borrado con confirmación.
+## Archivos adjuntos persistentes
+- [ ] Adjuntar una imagen y confirmar que aparece en el chat.
+- [ ] Cerrar la PWA, abrirla de nuevo y confirmar que la miniatura se restaura desde IndexedDB.
+- [ ] Repetir con un video y comprobar los controles de reproducción.
+- [ ] Adjuntar un PDF u otro documento y confirmar que su tarjeta y enlace aparecen tras reabrir.
+- [ ] Comprobar que el borrado de memoria/historial elimina también los blobs de adjuntos.
+- [ ] Probar con archivos grandes sin agotar almacenamiento; validar el mensaje cuando IndexedDB no pueda guardar un adjunto.
 
-## Archivos adjuntos
-- [ ] Adjuntar una imagen y comprobar su vista previa en el chat.
-- [ ] Adjuntar un video y comprobar sus controles de reproducción.
-- [ ] Adjuntar un PDF u otro documento y comprobar que aparece como tarjeta.
-- [ ] Adjuntar un TXT/MD/CSV/JSON pequeño y confirmar que su texto se incorpora al contexto.
-- [ ] Verificar que los modelos actuales de texto no se presentan como modelos de visión.
+## Medición de memoria
+- [ ] Confirmar la nota de heap JavaScript bajo cada respuesta.
+- [ ] Recordar que la métrica no incluye toda la memoria de WebAssembly ni Android.
+- [ ] Probar en el Moto G30 con pocas aplicaciones abiertas.
 
-## RAM y rendimiento
-- [ ] Comprobar la nota independiente de heap JavaScript debajo de cada respuesta.
-- [ ] Recordar que la métrica no incluye la memoria WebAssembly ni toda la RAM de Android.
-- [ ] Probar con el Moto G30, cerrando otras apps y usando primero el modelo más pequeño.
-- [ ] Comprobar que no se producen cierres al adjuntar archivos y generar texto.
+## Modelos multimodales
+- [ ] No habilitar SmolVLM dentro de Wllama: requiere otro runtime.
+- [ ] Investigar una integración nativa OpenCL/Adreno y medirla en Adreno 610.
+- [ ] No tratar Inferno como compatible: declara Android 13+ y 6 GB de RAM mínimo.
+- [ ] Si se prueba FastSD CPU, medir memoria pico y estabilidad en Snapdragon 662; su benchmark publicado no es de este teléfono.
 
-## Prueba offline
-- [ ] Con conexión, preparar el motor offline.
-- [ ] Descargar un GGUF y cargarlo al menos una vez.
-- [ ] Cerrar la aplicación, activar modo avión y abrirla desde el icono.
-- [ ] Verificar que la interfaz, el modelo y la generación siguen disponibles.
+## Modo offline
+- [ ] Preparar el motor y descargar manualmente un GGUF.
+- [ ] Cargarlo y generar una respuesta.
+- [ ] Probar reinicio en modo avión con la caché y archivos locales presentes.
 
-## Límites conocidos
-Las pruebas de sintaxis y estructura del repositorio no sustituyen una prueba real en el Moto G30. Las vistas previas de adjuntos viven durante la sesión actual; tras recargar se conserva la ficha del adjunto, no el archivo multimedia completo. Las imágenes y videos se muestran en el chat, pero la versión actual de Wllama solo transmite texto al modelo. PDF y archivos Office aparecen como adjuntos, sin extracción de texto automática.
+Las comprobaciones de sintaxis no sustituyen las pruebas físicas. La limpieza de los datos del sitio o del almacenamiento de Chrome puede eliminar historial, memoria, adjuntos y modelos.
