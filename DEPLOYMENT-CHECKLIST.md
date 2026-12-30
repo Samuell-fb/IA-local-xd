@@ -1,7 +1,7 @@
 # Lista de verificación de publicación y prueba
 
 ## Publicación
-- [ ] Confirmar que la rama `main` contiene el chat completo, el logo, la PWA y la caché `samugpt-shell-v8`.
+- [ ] Confirmar que la rama `main` contiene el chat completo, el logo, la PWA y la caché `samugpt-shell-v9`.
 - [ ] Confirmar que GitHub Pages terminó el despliegue del commit esperado.
 - [ ] Abrir la PWA, recargar con internet y comprobar la nueva versión del Service Worker.
 
@@ -48,6 +48,13 @@
 - [ ] Cerrar la PWA, activar modo avión y abrirla desde su icono.
 - [ ] Cargar manualmente el GGUF guardado y comprobar otra respuesta sin conexión.
 - [ ] Confirmar que la app informa si falta la interfaz, el motor o un modelo local.
+
+## Optimización y restauración del último modelo
+- [ ] Descargar un modelo, cerrar la PWA y comprobar que se selecciona y carga automáticamente al volver a abrir.
+- [ ] Importar un GGUF personalizado, cerrar y reabrir; comprobar restauración automática.
+- [ ] Eliminar el último GGUF y comprobar que la app informa que ya no está disponible sin bloquearse.
+- [ ] Verificar que el contexto 512 y la salida máxima 80 funcionan con cada modelo.
+- [ ] Confirmar que el logo principal aparece y que se activa el icono alternativo si falla.
 
 ## Modo offline
 - [ ] Preparar el motor y descargar manualmente un GGUF.
