@@ -20,13 +20,13 @@
 
     :root{
       color-scheme:dark;
-      --bg:#0b120d;--surface:#151f17;--surface-2:#1b2a1d;--line:rgba(177,205,157,.15);
-      --text:#f6f8f1;--muted:#a0ad9b;--mint:#62d64f;--cyan:#a4e65d;--amber:#ff982e;--red:#ff8585;
+      --bg:#0b100b;--surface:#151d15;--surface-2:#1d291c;--line:rgba(177,205,157,.15);
+      --text:#f6f8f1;--muted:#a0ad9b;--mint:#55d447;--cyan:#a4e65d;--amber:#ff982e;--red:#ff8585;
       --radius:21px;--shadow:0 18px 50px rgba(0,0,0,.23)
     }
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 12% -8%,rgba(44,129,132,.26),transparent 38%),radial-gradient(ellipse at 100% 35%,rgba(40,111,150,.12),transparent 34%),linear-gradient(155deg,#08131e,#060c13 76%)}
+    body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 12% -8%,rgba(40,170,66,.20),transparent 38%),radial-gradient(ellipse at 100% 35%,rgba(255,142,36,.12),transparent 34%),linear-gradient(155deg,#101a10,#080d08 76%)}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(170,220,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(170,220,230,.05) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
     button,input,select{font:inherit}
     button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,border-color .18s ease,background .18s ease}
@@ -34,7 +34,7 @@
     button:disabled{opacity:.42;cursor:not-allowed}
     .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(12px,env(safe-area-inset-top)) 15px 12px;background:rgba(7,16,25,.84);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);flex-shrink:0}
     .brand{display:flex;align-items:center;gap:11px;min-width:0}
-    .logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:#fff;box-shadow:0 5px 24px rgba(98,214,79,.18);flex-shrink:0}.logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+    .logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:#fff;box-shadow:0 5px 24px rgba(98,214,79,.24);border:1px solid rgba(255,152,46,.28);flex-shrink:0}.logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
     .brand h1{font-size:15px;letter-spacing:-.35px;margin:0 0 4px;font-weight:850}
     .brand h1 span{color:var(--mint);font-weight:650}
     .sub{font-size:9px;letter-spacing:.55px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
@@ -46,7 +46,7 @@
     .install-btn[hidden]{display:none}
     .panels{position:relative;z-index:1;padding:12px 13px 5px;overflow:auto;max-height:51dvh;flex-shrink:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(116,169,184,.3) transparent}
     .panels.hide{display:none}
-    .intro-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:137px;padding:18px 17px;margin-bottom:11px;border:1px solid rgba(103,233,196,.18);border-radius:24px;background:linear-gradient(115deg,rgba(22,57,65,.94),rgba(14,31,46,.97) 63%,rgba(14,39,53,.92));box-shadow:var(--shadow)}
+    .intro-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:137px;padding:18px 17px;margin-bottom:11px;border:1px solid rgba(103,233,196,.18);border-radius:24px;background:linear-gradient(115deg,rgba(24,70,32,.94),rgba(22,36,20,.97) 63%,rgba(62,39,17,.92));box-shadow:var(--shadow)}
     .intro-banner:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-50px;top:-86px;border-radius:50%;background:rgba(88,220,192,.13);filter:blur(3px)}
     .intro-banner:after{content:"";position:absolute;z-index:-1;width:140px;height:140px;right:52px;bottom:-112px;border-radius:50%;border:1px solid rgba(103,233,196,.14);box-shadow:0 0 0 18px rgba(103,233,196,.025),0 0 0 36px rgba(103,233,196,.02)}
     .intro-copy{min-width:0;max-width:290px}
@@ -59,7 +59,7 @@
     .intro-orbit:before,.intro-orbit:after{content:"";position:absolute;inset:9px;border:1px solid rgba(98,201,239,.24);border-radius:50%}
     .intro-orbit:after{inset:-8px;border-style:dashed;opacity:.55}
     .intro-orbit span{font-size:31px;font-weight:950;letter-spacing:-3px;color:var(--mint);text-shadow:0 0 22px rgba(103,233,196,.4)}.intro-orbit img{display:block;width:78%;height:78%;object-fit:contain;border-radius:50%;filter:drop-shadow(0 4px 12px rgba(0,0,0,.18))}
-    .panel{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(19,36,51,.96),rgba(12,25,37,.98));border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:0 10px 28px rgba(0,0,0,.13)}
+    .panel{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(25,39,24,.96),rgba(15,24,15,.98));border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:0 10px 28px rgba(0,0,0,.13)}
     .panel-head{display:flex;justify-content:space-between;gap:9px;align-items:center}
     .step-title{display:flex;align-items:center;gap:10px;min-width:0}
     .step-number{width:33px;height:33px;display:grid;place-items:center;flex:0 0 33px;border-radius:11px;background:rgba(103,233,196,.10);border:1px solid rgba(103,233,196,.18);color:var(--mint);font:800 11px ui-monospace,monospace}
@@ -76,7 +76,7 @@
     .percent{font:800 11px ui-monospace,monospace;color:var(--mint);white-space:nowrap}
     .track{height:6px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.08);margin-top:12px}
     .bar{height:100%;width:0;background:linear-gradient(90deg,#8c8aff,var(--cyan),var(--mint));border-radius:20px;transition:width .25s ease}
-    .model-select{width:100%;margin-top:11px;background:#0c1b28;color:var(--text);border:1px solid rgba(169,208,220,.17);border-radius:13px;padding:12px;font-size:11px;outline:none}
+    .model-select{width:100%;margin-top:11px;background:#172318;color:var(--text);border:1px solid rgba(169,208,220,.17);border-radius:13px;padding:12px;font-size:11px;outline:none}
     .model-select:focus,.field:focus{border-color:rgba(103,233,196,.65);box-shadow:0 0 0 3px rgba(103,233,196,.08)}
     .model-description{font-size:9px;color:var(--muted);line-height:1.5;margin:8px 1px 0}
     .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
@@ -102,7 +102,7 @@
     .ua{grid-column:1/-1;line-height:1.4}
     .chat{position:relative;z-index:1;flex:1;min-height:72px;overflow:auto;padding:18px 15px 20px;scroll-behavior:smooth;overscroll-behavior:contain}
     .chat-welcome{text-align:center;max-width:330px;margin:3px auto 18px;padding:8px 10px 10px}
-    .welcome-mark{width:62px;height:62px;display:grid;place-items:center;overflow:hidden;margin:0 auto 12px;border-radius:20px;background:#fff;box-shadow:0 8px 30px rgba(98,214,79,.16)}.welcome-mark img{display:block;width:100%;height:100%;object-fit:contain}
+    .welcome-mark{width:62px;height:62px;display:grid;place-items:center;overflow:hidden;margin:0 auto 12px;border-radius:20px;background:#fff;box-shadow:0 8px 30px rgba(98,214,79,.2);border:1px solid rgba(255,152,46,.3)}.welcome-mark img{display:block;width:100%;height:100%;object-fit:contain}
     .welcome-eyebrow{font-size:8px;font-weight:850;letter-spacing:1.5px;color:#7ea6b4}
     .chat-welcome h2{font-size:19px;letter-spacing:-.55px;margin:7px 0 5px}
     .chat-welcome p{max-width:270px;margin:0 auto;color:var(--muted);font-size:10px;line-height:1.5}
@@ -120,7 +120,7 @@
     .pulse{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse .8s infinite alternate}
     @keyframes pulse{to{opacity:.3;transform:scale(.7)}}
     .form{display:flex;gap:8px;align-items:center}
-    .field{flex:1;min-width:0;background:#102130;color:var(--text);border:1px solid rgba(165,205,218,.16);border-radius:15px;padding:13px 14px;font-size:12px;outline:0}
+    .field{flex:1;min-width:0;background:#172318;color:var(--text);border:1px solid rgba(165,205,218,.16);border-radius:15px;padding:13px 14px;font-size:12px;outline:0}
     .send-btn{min-width:76px;border-radius:14px;background:linear-gradient(135deg,#72df48,#ff9b32);border:0;color:#06201d;padding:13px 15px;font-size:10px;font-weight:900;box-shadow:0 5px 17px rgba(103,233,196,.14)}
     .send-btn:disabled{background:#223641;color:#7d929d;opacity:1;box-shadow:none}
     .hidden{display:none!important}
@@ -154,7 +154,7 @@
     @keyframes appArrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
     @keyframes heroArrive{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes orbitSpin{to{transform:rotate(360deg)}}
-    .chat-screen{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;min-height:0;background:radial-gradient(ellipse at 5% 0%,rgba(38,121,127,.19),transparent 37%),linear-gradient(155deg,#08131e,#060c13 76%);padding-top:env(safe-area-inset-top)}
+    .chat-screen{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;min-height:0;background:radial-gradient(ellipse at 5% 0%,rgba(40,170,66,.17),transparent 37%),radial-gradient(ellipse at 100% 50%,rgba(255,142,36,.09),transparent 35%),linear-gradient(155deg,#101a10,#080d08 76%);padding-top:env(safe-area-inset-top)}
     .chat-screen.open{display:flex;animation:chatEntrance .3s cubic-bezier(.2,.8,.2,1) both}
     @keyframes chatEntrance{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
     .chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(7,16,25,.91);backdrop-filter:blur(18px);flex-shrink:0}
@@ -450,6 +450,7 @@
     let selectedAttachments = [];
     let chatStarted = conversationLog.length > 0;
     let activeModelLabel = localStorage.getItem("samugpt-active-model") || "Sin modelo cargado";
+    let lastModelRecord = safeReadJSON("samugpt-last-model-v1", null);
     let swRegistration = null;
     let enginePrepared = false;
     let shellPrepared = false;
@@ -704,7 +705,9 @@
           await dir.removeEntry(filename).catch(() => {});
           throw new Error("El servidor no entregó un GGUF válido. Se eliminó el archivo incompleto.");
         }
-        setStatus("Modelo descargado y guardado", model.name + " · " + formatMB(file.size) + ". Pulsa «Cargar modelo guardado» cuando quieras iniciarlo.", 1, "ready");
+        lastModelRecord = {filename:model.file, label:model.name, savedAt:Date.now()};
+        localStorage.setItem("samugpt-last-model-v1", JSON.stringify(lastModelRecord));
+        setStatus("Modelo descargado y guardado", model.name + " · " + formatMB(file.size) + ". Se recordará como tu último modelo.", 1, "ready");
       } catch (error) {
         if (writable) {
           try { await writable.abort(error); } catch (_) {}
@@ -727,7 +730,7 @@
         setStatus("Guardando GGUF importado...", file.name + " · " + formatMB(file.size) + ".", 0, "loading");
         const saved = await saveBlobToOPFS(file, "manual-import.gguf");
         localStorage.setItem("samugpt-imported-model-name", file.name);
-        await loadModelFile(saved, file.name);
+        await loadModelFile(saved, file.name, "manual-import.gguf");
       } finally {
         setBusy(false);
         await updateSavedStatus();
@@ -748,7 +751,7 @@
       return WllamaClass;
     }
 
-    async function loadModelFile(file, label) {
+    async function loadModelFile(file, label, storageKey = "manual-import.gguf") {
       if (!file || file.size < 4) throw new Error("El archivo GGUF no está disponible.");
       const magic = new TextDecoder().decode(await file.slice(0,4).arrayBuffer());
       if (magic !== "GGUF") throw new Error("El archivo guardado no parece un GGUF válido.");
@@ -760,10 +763,12 @@
       const engine = new Wllama({default:wasmUrl}, {allowOffline:true, parallelDownloads:1, suppressNativeLog:false});
       if (typeof engine.setCompat === "function") engine.setCompat({wasm:compatUrl});
       try {
-        setStatus("Cargando modelo en memoria...", label + " · " + formatMB(file.size) + " · contexto 640 · 2 hilos.", 0.12, "loading");
-        await engine.loadModel([file], {n_ctx:640, n_threads:2, n_gpu_layers:0});
+        setStatus("Cargando modelo en memoria...", label + " · " + formatMB(file.size) + " · contexto optimizado 512 · 2 hilos.", 0.12, "loading");
+        await engine.loadModel([file], {n_ctx:512, n_threads:2, n_gpu_layers:0});
         activeEngine = engine;
         activeModelLabel = label;
+        lastModelRecord = {filename:storageKey, label:label, savedAt:Date.now()};
+        localStorage.setItem("samugpt-last-model-v1", JSON.stringify(lastModelRecord));
         localStorage.setItem("samugpt-active-model", label);
         ui.label.textContent = "Motor: Wllama 4.1 · GGUF local";
         updateActiveModelLabels();
@@ -794,7 +799,7 @@
       if (!file) throw new Error("Todavía no has descargado " + model.name + ".");
       setBusy(true);
       try {
-        await loadModelFile(file, model.name);
+        await loadModelFile(file, model.name, model.file);
       } finally {
         setBusy(false);
         await updateSavedStatus();
@@ -1289,10 +1294,10 @@
       if (!activeEngine) throw new Error("No hay un modelo cargado.");
       const result = await activeEngine.createChatCompletion({
         messages:messages,
-        temperature:0.65,
+        temperature:0.55,
         top_p:0.9,
         top_k:40,
-        max_tokens:96,
+        max_tokens:80,
         stream:false
       });
       return String(result && result.choices && result.choices[0] && result.choices[0].message && result.choices[0].message.content || "").trim();
@@ -1481,7 +1486,27 @@
     detectDevice();
     configureInstallExperience();
     startMemoryMonitor();
-    installServiceWorker();
+    document.querySelectorAll('img[src*="samugpt-logo.webp"]').forEach(img => {
+      img.addEventListener("error", () => {
+        if (img.dataset.logoFallback) return;
+        img.dataset.logoFallback = "1";
+        img.src = "./icon-512.webp";
+      }, {once:true});
+    });
+    installServiceWorker().then(async () => {
+      if (!lastModelRecord || activeEngine || busy || generating) return;
+      const file = await getStoredFile(lastModelRecord.filename);
+      if (!file) {
+        setStatus("Tu último modelo no está disponible", "El archivo guardado ya no existe. Elige o importa un modelo para continuar.", 0, "error");
+        return;
+      }
+      try {
+        await loadModelFile(file, lastModelRecord.label || localStorage.getItem("samugpt-active-model") || "Modelo guardado", lastModelRecord.filename);
+        setStatus("Último modelo restaurado", (lastModelRecord.label || "Tu modelo") + " se cargó automáticamente.", 1, "ready");
+      } catch (error) {
+        setStatus("No se pudo restaurar el último modelo", friendlyError(error), 0, "error");
+      }
+    });
     updateModelDescription();
     updateSavedStatus();
     updateActiveModelLabels();
