@@ -10,7 +10,7 @@ En Android, abre la dirección con Chrome y selecciona **Instalar app**. La PWA 
 
 ## Identidad visual
 
-El emblema oficial de SamuGPT usa la paleta verde, verde lima, naranja y blanco. El recurso optimizado `samugpt-logo.webp` se utiliza en el encabezado, la portada, la bienvenida y el icono de la PWA. Los iconos de instalación `icon-192.png` y `icon-512.webp` usan el mismo emblema en tamaños destinados a Android. Su tamaño optimizado es pequeño para no penalizar la carga en teléfonos con memoria limitada.
+El emblema oficial de SamuGPT usa la paleta verde, verde lima, naranja y blanco. El recurso optimizado `samugpt-logo.webp` se utiliza en el encabezado, la portada, la bienvenida y el icono de la PWA. La interfaz incorpora una imagen alternativa si el archivo principal del logo falla al cargar. Los iconos de instalación `icon-192.png` y `icon-512.webp` usan el mismo emblema en tamaños destinados a Android. Su tamaño optimizado es pequeño para no penalizar la carga en teléfonos con memoria limitada.
 
 La interfaz conserva un fondo oscuro para dar contraste al emblema y utiliza acentos verdes y naranjas en botones, tarjetas, estados y controles.
 
@@ -25,7 +25,7 @@ La primera visita desde GitHub Pages, la preparación del motor y la descarga o 
 5. Cierra la app, activa modo avión y abre SamuGPT desde su icono.
 6. Carga manualmente el GGUF guardado y genera otra respuesta sin internet.
 
-La preparación no auto-carga el modelo, para evitar picos de memoria y cierres en teléfonos de 4 GB. El Service Worker usa la caché `samugpt-shell-v8` y una estrategia cache-first para la navegación. Wllama y WASM se guardan en `samugpt-wllama-4.1.0`; el GGUF permanece en OPFS.
+La app recuerda el último modelo descargado, importado o cargado y, al volver a abrirse, intenta restaurarlo automáticamente si el archivo y el motor están disponibles. El contexto de inferencia se ajustó a 512 tokens y la salida máxima a 80 tokens para reducir trabajo de generación en móviles modestos. El Service Worker usa la caché `samugpt-shell-v9` y una estrategia cache-first para la navegación. Wllama y WASM se guardan en `samugpt-wllama-4.1.0`; el GGUF permanece en OPFS.
 
 **Límite importante:** no es posible instalarla por primera vez desde cero sin conexión, porque el teléfono debe descargar la PWA desde GitHub Pages. Una vez preparada, el chat y la inferencia local funcionan sin red mientras Chrome conserve sus datos, las cachés y el modelo guardado.
 
