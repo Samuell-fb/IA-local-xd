@@ -158,6 +158,14 @@
     .chat-screen.open{display:flex;animation:chatEntrance .3s cubic-bezier(.2,.8,.2,1) both}
     @keyframes chatEntrance{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
     .chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(7,16,25,.91);backdrop-filter:blur(18px);flex-shrink:0}
+    .chat-head{background:rgba(10,17,10,.94);border-bottom-color:rgba(169,207,142,.14)}
+    .chat-head-copy small{color:#9acb78}
+    .head-icon-btn{background:rgba(255,255,255,.055);border-color:rgba(169,207,142,.18)}
+    .attach-btn{color:#b9e7a4;border-color:rgba(169,207,142,.2)}
+    .model-picker{border-color:rgba(92,207,69,.28);background:rgba(72,181,54,.1);color:#9ce57c}
+    .attachment-card{border-color:rgba(169,207,142,.18);background:rgba(255,255,255,.055)}
+    .send-btn{background:linear-gradient(135deg,#42c84b,#f18a2a);color:#071007;border:0;box-shadow:0 5px 18px rgba(76,193,64,.2)}
+    .field{background:rgba(255,255,255,.055);border-color:rgba(169,207,142,.18);color:var(--text)}
     .chat-head-copy{min-width:0;flex:1}
     .chat-head-copy small{display:block;color:#7fa2b1;font-size:8px;font-weight:900;letter-spacing:1.1px;margin-bottom:4px}
     .chat-head-copy strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
@@ -763,8 +771,8 @@
       const engine = new Wllama({default:wasmUrl}, {allowOffline:true, parallelDownloads:1, suppressNativeLog:false});
       if (typeof engine.setCompat === "function") engine.setCompat({wasm:compatUrl});
       try {
-        setStatus("Cargando modelo en memoria...", label + " · " + formatMB(file.size) + " · contexto optimizado 512 · 2 hilos.", 0.12, "loading");
-        await engine.loadModel([file], {n_ctx:512, n_threads:2, n_gpu_layers:0});
+        setStatus("Cargando modelo en memoria...", label + " · " + formatMB(file.size) + " · contexto ligero 384 · 2 hilos.", 0.12, "loading");
+        await engine.loadModel([file], {n_ctx:384, n_threads:2, n_gpu_layers:0});
         activeEngine = engine;
         activeModelLabel = label;
         lastModelRecord = {filename:storageKey, label:label, savedAt:Date.now()};
@@ -1297,7 +1305,7 @@
         temperature:0.55,
         top_p:0.9,
         top_k:40,
-        max_tokens:80,
+        max_tokens:64,
         stream:false
       });
       return String(result && result.choices && result.choices[0] && result.choices[0].message && result.choices[0].message.content || "").trim();
@@ -1487,11 +1495,13 @@
     configureInstallExperience();
     startMemoryMonitor();
     document.querySelectorAll('img[src*="samugpt-logo.webp"]').forEach(img => {
-      img.addEventListener("error", () => {
+      const useFallback = () => {
         if (img.dataset.logoFallback) return;
         img.dataset.logoFallback = "1";
-        img.src = "./icon-512.webp";
-      }, {once:true});
+        img.src = "./icon.svg";
+      };
+      img.addEventListener("error", useFallback, {once:true});
+      if (img.complete && img.naturalWidth === 0) useFallback();
     });
     installServiceWorker().then(async () => {
       if (!lastModelRecord || activeEngine || busy || generating) return;
