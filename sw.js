@@ -1,4 +1,4 @@
-const SHELL_CACHE = "samugpt-shell-v9";
+const SHELL_CACHE = "samugpt-shell-v10";
 const ENGINE_CACHE = "samugpt-wllama-4.1.0";
 const SHELL_FILES = [
   "./",
