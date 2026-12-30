@@ -25,7 +25,7 @@ La primera visita desde GitHub Pages, la preparación del motor y la descarga o 
 5. Cierra la app, activa modo avión y abre SamuGPT desde su icono.
 6. Carga manualmente el GGUF guardado y genera otra respuesta sin internet.
 
-La app recuerda el último modelo descargado, importado o cargado y, al volver a abrirse, intenta restaurarlo automáticamente si el archivo y el motor están disponibles. El contexto de inferencia se ajustó a 512 tokens y la salida máxima a 80 tokens para reducir trabajo de generación en móviles modestos. El Service Worker usa la caché `samugpt-shell-v9` y una estrategia cache-first para la navegación. Wllama y WASM se guardan en `samugpt-wllama-4.1.0`; el GGUF permanece en OPFS.
+La app recuerda el último modelo descargado, importado o cargado y, al volver a abrirse, intenta restaurarlo automáticamente si el archivo y el motor están disponibles. El contexto de inferencia se ajustó a 384 tokens y la salida máxima a 64 tokens para reducir trabajo de generación en móviles modestos; esto favorece respuestas más cortas y puede limitar el contexto útil. El Service Worker usa la caché `samugpt-shell-v10` y una estrategia cache-first para la navegación. El logo principal tiene una alternativa SVG y comprueba también el caso en que la imagen haya fallado antes de inicializar el script. Wllama y WASM se guardan en `samugpt-wllama-4.1.0`; el GGUF permanece en OPFS.
 
 **Límite importante:** no es posible instalarla por primera vez desde cero sin conexión, porque el teléfono debe descargar la PWA desde GitHub Pages. Una vez preparada, el chat y la inferencia local funcionan sin red mientras Chrome conserve sus datos, las cachés y el modelo guardado.
 
